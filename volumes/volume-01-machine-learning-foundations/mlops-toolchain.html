@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Architecture Atlas · Vol. 01 — Expert Companion: The Production MLOps Toolchain</title>
+<meta name="author" content="Jean Direl" />
+<meta name="description" content="Expert field guide to the production MLOps toolchain — GitHub/GitLab, DVC, MLflow, Airflow, Docker, Kubernetes, KServe, Prometheus & Grafana, Azure ML — with best practices, precise examples and real use cases. AI Architecture Atlas, Volume 1, by Jean Direl." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/atlas.css" />
+</head>
+<body>
+
+<!-- ============================================================= C0 · COVER -->
+<section class="page cover">
+  <div class="series"><span class="mark">A</span> AI Architecture Atlas · Expert Companion</div>
+  <div class="vol-no">Volume 01 · Field Guide</div>
+  <h1>The Production<br><span class="hl">MLOps Toolchain</span></h1>
+  <p class="csub">Nine tools that turn a notebook into a governed, scalable, self-improving system — with expert best practices, precise examples &amp; real use cases.</p>
+
+  <div class="grid g3" style="margin-top:50px;z-index:2;width:100%;gap:12px">
+    <div class="card glow-blue"><div class="card-h"><h3 style="font-size:16px">Version</h3></div><p>GitHub/GitLab · DVC · MLflow</p></div>
+    <div class="card glow-cyan"><div class="card-h"><h3 style="font-size:16px">Orchestrate &amp; Ship</h3></div><p>Airflow · Docker · Kubernetes · KServe</p></div>
+    <div class="card glow-purple"><div class="card-h"><h3 style="font-size:16px">Operate</h3></div><p>Prometheus/Grafana · Azure ML</p></div>
+  </div>
+
+  <div class="author">
+    <div class="av">JD</div>
+    <div><div class="n">Jean Direl</div><div class="r">AI &amp; Data Science Engineer · <a href="https://www.jeandirel.ai">www.jeandirel.ai</a></div></div>
+  </div>
+</section>
+
+<!-- ============================================================= C1 · MAP -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Toolchain Map</div><div class="vol-tag">ORIENT</div></div>
+  <div class="eyebrow">Each tool owns one job</div>
+  <h2 class="title">Where each tool fits</h2>
+  <p class="section-intro">A great MLOps stack is not "more tools" — it's the <strong>right tool, doing one job, at one layer</strong>. Here is the canonical mapping you'll see in mature teams.</p>
+
+  <table class="atlas mt-s"><thead><tr><th>Tool</th><th>Responsibility</th><th>Lifecycle phase</th></tr></thead><tbody>
+    <tr><td><strong>GitHub / GitLab</strong></td><td>Code versioning, review &amp; CI/CD</td><td>All — the backbone</td></tr>
+    <tr><td><strong>DVC</strong></td><td>Data &amp; pipeline versioning</td><td>Data → Training</td></tr>
+    <tr><td><strong>MLflow</strong></td><td>Experiment tracking &amp; model registry</td><td>Training → Deployment</td></tr>
+    <tr><td><strong>Airflow</strong></td><td>Pipeline orchestration / scheduling</td><td>Data → Training → Retrain</td></tr>
+    <tr><td><strong>Docker</strong></td><td>Containerization / reproducible runtime</td><td>Training → Deployment</td></tr>
+    <tr><td><strong>Kubernetes</strong></td><td>Scalability, scheduling &amp; deployment</td><td>Deployment → Operate</td></tr>
+    <tr><td><strong>KServe</strong></td><td>Model serving (autoscale, canary)</td><td>Deployment</td></tr>
+    <tr><td><strong>Prometheus &amp; Grafana</strong></td><td>Metrics, dashboards &amp; alerting</td><td>Monitoring</td></tr>
+    <tr><td><strong>Azure ML</strong></td><td>Managed, governed industrialization</td><td>All — managed platform</td></tr>
+  </tbody></table>
+
+  <div class="callout tip mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>Read the next 9 pages as a checklist</b>Each page = one tool, with the expert best practices, one precise example you can copy, and one concrete use case. Adopt them in order; you don't need all nine on day one.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C1 / C10</span></div>
+</section>
+
+<!-- ============================================================= C2 · GITHUB / GITLAB -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 1 · Code Versioning &amp; CI/CD</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-blue"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 00-1-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0020 4.8 5 5 0 0019.9 1S18.7.6 16 2.5a13.4 13.4 0 00-7 0C6.3.6 5.1 1 5.1 1A5 5 0 005 4.8a5.4 5.4 0 00-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 00-1 2.6V22"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">GitHub / GitLab</h2><div class="lifecycle">Versionnement du code · the single source of truth</div></div>
+  </div>
+  <p class="section-intro">Everything reproducible starts with Git. In ML it also becomes the <strong>trigger</strong> for CI/CD/CT: a merge to <code>main</code> can lint, test, build a container and kick off a training pipeline.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li><strong>Trunk-based</strong> dev with short-lived feature branches + PR review.</li>
+        <li><strong>Protect <code>main</code></strong>: required reviews, green CI, no force-push.</li>
+        <li><strong>CODEOWNERS</strong> + conventional commits + semantic version tags.</li>
+        <li><strong>Never commit data, models or secrets</strong> — use DVC + a secret manager.</li>
+        <li><strong>CI on every PR</strong>: lint, unit tests, data-contract tests.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">.github/workflows/ml-ci.yml</span></div>
+<pre><span class="c-key">name</span>: ml-ci
+<span class="c-key">on</span>: [pull_request]
+<span class="c-key">jobs</span>:
+  <span class="c-key">test</span>:
+    <span class="c-key">runs-on</span>: ubuntu-latest
+    <span class="c-key">steps</span>:
+      - <span class="c-key">uses</span>: actions/checkout@v4
+      - <span class="c-key">uses</span>: actions/setup-python@v5
+        <span class="c-key">with</span>: { <span class="c-key">python-version</span>: <span class="c-str">"3.11"</span> }
+      - <span class="c-key">run</span>: pip install -r requirements.txt
+      - <span class="c-key">run</span>: ruff check . <span class="c-com"># lint</span>
+      - <span class="c-key">run</span>: pytest -q  <span class="c-com"># unit + data tests</span>
+      - <span class="c-key">run</span>: dvc pull && dvc repro --dry</pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — gated quality</b>A fintech blocks any merge whose PR fails data-contract tests. Result: schema-drift bugs are caught in review, never in production. The same workflow, on push to <code>main</code>, triggers the Airflow retraining DAG.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C2 / C10</span></div>
+</section>
+
+<!-- ============================================================= C3 · DVC -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 2 · Data Versioning</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-cyan"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">DVC</h2><div class="lifecycle">Versionnement des données · Git for datasets &amp; pipelines</div></div>
+  </div>
+  <p class="section-intro">DVC keeps <strong>large data and models out of Git</strong> while versioning them <em>alongside</em> code. Small <code>.dvc</code> pointers live in Git; bytes live in remote storage (S3/Azure/GCS). Reproduce any experiment with <code>git checkout</code> + <code>dvc checkout</code>.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li>Define the pipeline as <strong>stages in <code>dvc.yaml</code></strong>; commit <code>dvc.lock</code>.</li>
+        <li>Externalize hyperparameters to <strong><code>params.yaml</code></strong> (tracked by DVC).</li>
+        <li>Use a <strong>shared remote + cache</strong> so the team reuses artifacts.</li>
+        <li><strong><code>dvc repro</code></strong> only reruns stages whose inputs changed.</li>
+        <li>Use <strong><code>dvc exp</code></strong> for fast, branch-free experiment sweeps.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">terminal · dvc.yaml</span></div>
+<pre><span class="c-cmd">dvc</span> init && <span class="c-cmd">dvc</span> remote add -d store s3://ml/dvc
+<span class="c-cmd">dvc</span> add data/raw.csv      <span class="c-com"># track data</span>
+<span class="c-cmd">git</span> add data/raw.csv.dvc .gitignore
+
+<span class="c-com"># dvc.yaml — reproducible stages</span>
+<span class="c-key">stages</span>:
+  <span class="c-key">featurize</span>:
+    <span class="c-key">cmd</span>: python feat.py
+    <span class="c-key">deps</span>: [data/raw.csv, feat.py]
+    <span class="c-key">params</span>: [window, scaler]
+    <span class="c-key">outs</span>: [data/features.parquet]
+
+<span class="c-cmd">dvc</span> repro && <span class="c-cmd">dvc</span> push   <span class="c-com"># rebuild + upload</span></pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — bit-exact reproducibility</b>An auditor asks "how was the model from March built?" The team runs <code>git checkout v1.3 &amp;&amp; dvc checkout</code> and reproduces the <em>exact</em> data, features and model — six months later. That's the difference between "we think" and "we can prove".</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C3 / C10</span></div>
+</section>
+
+<!-- ============================================================= C4 · MLFLOW -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 3 · Experiment Tracking &amp; Registry</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-cyan"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-7"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">MLflow</h2><div class="lifecycle">Suivi des expériences · track, compare, register, promote</div></div>
+  </div>
+  <p class="section-intro">MLflow answers "<strong>which run produced this model, and is it better than the last?</strong>" It logs params, metrics &amp; artifacts, then the <strong>Model Registry</strong> governs promotion through <code>Staging → Production</code>.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li>Run a <strong>central tracking server</strong> (DB backend + artifact store), not local files.</li>
+        <li><strong><code>mlflow.autolog()</code></strong> first; add manual logs for business metrics.</li>
+        <li>Always log a <strong>model signature + input example</strong> for safe serving.</li>
+        <li>Promote via the <strong>Registry &amp; aliases</strong> (<code>@champion</code>), gated by tests.</li>
+        <li>Tag runs with <strong>git SHA + data version</strong> to close the lineage loop.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">train.py</span></div>
+<pre><span class="c-cmd">import</span> mlflow
+mlflow.set_experiment(<span class="c-str">"churn"</span>)
+mlflow.autolog()
+
+<span class="c-cmd">with</span> mlflow.start_run() <span class="c-cmd">as</span> r:
+    model.fit(X, y)
+    mlflow.log_metric(<span class="c-str">"pr_auc"</span>, <span class="c-num">0.91</span>)
+    mlflow.sklearn.log_model(
+        model, <span class="c-str">"model"</span>,
+        signature=sig, input_example=X[:<span class="c-num">2</span>])
+
+<span class="c-com"># promote the winner to Production</span>
+client.set_registered_model_alias(
+    <span class="c-str">"churn"</span>, <span class="c-str">"champion"</span>, version=<span class="c-num">7</span>)</pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — 120 runs, one decision</b>A data scientist sweeps 120 hyperparameter configs. In the MLflow UI they sort by <code>pr_auc</code>, confirm the top run isn't overfit on the slice view, set its alias to <code>@champion</code>, and the serving layer auto-loads <code>models:/churn@champion</code> — zero code change to ship.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C4 / C10</span></div>
+</section>
+
+<!-- ============================================================= C5 · AIRFLOW -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 4 · Pipeline Orchestration</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-blue"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M5 8v4a4 4 0 004 4h1M19 8v4a4 4 0 01-4 4h-1"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">Apache Airflow</h2><div class="lifecycle">Orchestration des pipelines · the scheduler &amp; DAG engine</div></div>
+  </div>
+  <p class="section-intro">Airflow turns a sequence of steps into a <strong>scheduled, retryable, observable DAG</strong>. It's the backbone of <strong>Continuous Training</strong>: ingest → validate → train → evaluate → register, every night, with alerting on failure.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li>Keep tasks <strong>idempotent</strong> &amp; atomic — safe to retry.</li>
+        <li><strong>No heavy compute in the scheduler</strong>: offload to K8s/Spark operators.</li>
+        <li>Use the <strong>TaskFlow API</strong>; pass only small refs through XCom.</li>
+        <li>Configure <strong>retries, SLAs &amp; alerts</strong> on every critical task.</li>
+        <li>Use <strong>deferrable sensors</strong> to wait for data without burning workers.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">dags/retrain.py</span></div>
+<pre><span class="c-cmd">@dag</span>(schedule=<span class="c-str">"@daily"</span>, catchup=<span class="c-cmd">False</span>,
+     default_args={<span class="c-str">"retries"</span>: <span class="c-num">2</span>})
+<span class="c-cmd">def</span> <span class="c-fn">retrain</span>():
+    <span class="c-cmd">@task</span>
+    <span class="c-cmd">def</span> <span class="c-fn">validate</span>(): ...   <span class="c-com"># great_expectations</span>
+    <span class="c-cmd">@task</span>
+    <span class="c-cmd">def</span> <span class="c-fn">train</span>(): ...      <span class="c-com"># on K8sPodOperator</span>
+    <span class="c-cmd">@task</span>
+    <span class="c-cmd">def</span> <span class="c-fn">gate</span>(m): ...     <span class="c-com"># promote if &gt; baseline</span>
+
+    gate(train(validate()))
+
+retrain()</pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — hands-off retraining</b>A retailer's demand-forecast model retrains nightly. The DAG waits for the sales feed (deferrable sensor), validates it, trains on a Kubernetes pod, and only registers the model if it beats the current champion — otherwise it pages on-call. Humans touch it only when something breaks.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C5 / C10</span></div>
+</section>
+
+<!-- ============================================================= C6 · DOCKER -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 5 · Containerization</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-cyan"><path d="M3 11h4v3H3zM8 11h4v3H8zM13 11h4v3h-4zM8 7h4v3H8zM13 7h4v3h-4z"/><path d="M2 14c0 4 3 6 8 6 7 0 11-4 12-8 2 0 2-2 2-2-1-1-3-1-4 0"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">Docker</h2><div class="lifecycle">Conteneurisation · "works on my machine" → works everywhere</div></div>
+  </div>
+  <p class="section-intro">Docker packages the model <strong>plus its exact runtime</strong> — Python, CUDA, system libs, weights — into one immutable image. The same artifact runs on a laptop, in CI, and in production. It's the unit Kubernetes and KServe schedule.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li><strong>Multi-stage builds</strong>: fat builder, lean runtime image.</li>
+        <li><strong>Pin</strong> the base image by digest; order layers for cache hits.</li>
+        <li>Run as a <strong>non-root user</strong>; add a <code>HEALTHCHECK</code>.</li>
+        <li>Use <strong><code>.dockerignore</code></strong>; never bake secrets into a layer.</li>
+        <li>Prefer <strong>slim / distroless</strong> bases to shrink attack surface.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">Dockerfile</span></div>
+<pre><span class="c-com"># --- build stage ---</span>
+<span class="c-cmd">FROM</span> python:3.11-slim <span class="c-cmd">AS</span> build
+<span class="c-cmd">WORKDIR</span> /app
+<span class="c-cmd">COPY</span> requirements.txt .
+<span class="c-cmd">RUN</span> pip install --prefix=/inst -r requirements.txt
+
+<span class="c-com"># --- runtime stage ---</span>
+<span class="c-cmd">FROM</span> python:3.11-slim
+<span class="c-cmd">COPY</span> --from=build /inst /usr/local
+<span class="c-cmd">COPY</span> src/ model/ ./
+<span class="c-cmd">RUN</span> useradd -m app && chown -R app /app
+<span class="c-cmd">USER</span> app
+<span class="c-cmd">HEALTHCHECK</span> CMD curl -f localhost:8080/health
+<span class="c-cmd">CMD</span> [<span class="c-str">"uvicorn"</span>, <span class="c-str">"serve:app"</span>, <span class="c-str">"--port"</span>, <span class="c-str">"8080"</span>]</pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — killing environment drift</b>A team's model worked in the notebook but failed in prod due to a NumPy version mismatch. After containerizing, the <em>exact</em> image promoted from CI is what serves traffic — the entire class of "dependency drift" incidents disappeared.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C6 / C10</span></div>
+</section>
+
+<!-- ============================================================= C7 · KUBERNETES -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 6 · Scalability &amp; Deployment</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon p"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-purple"><path d="M12 2l8.5 4.9v9.8L12 21.6 3.5 16.7V6.9z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">Kubernetes</h2><div class="lifecycle">Scalabilité &amp; déploiement · the production substrate</div></div>
+  </div>
+  <p class="section-intro">Kubernetes runs your containers <strong>reliably and elastically</strong>: self-healing pods, rolling updates, autoscaling and GPU scheduling. It's where serving lives — and the platform KServe builds on.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li>Always set <strong>resource requests &amp; limits</strong> (esp. GPU).</li>
+        <li>Define <strong>liveness &amp; readiness probes</strong> — no traffic to a cold pod.</li>
+        <li>Scale with the <strong>HPA</strong> on latency/QPS, not just CPU.</li>
+        <li><strong>Rolling updates</strong> + <code>PodDisruptionBudget</code> for zero-downtime.</li>
+        <li>GPU <strong>node pools with taints</strong>; GitOps (ArgoCD) for declarative deploys.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">deploy.yaml + hpa.yaml</span></div>
+<pre><span class="c-key">kind</span>: Deployment
+<span class="c-key">spec</span>:
+  <span class="c-key">replicas</span>: <span class="c-num">3</span>
+  <span class="c-key">template</span>:
+    <span class="c-key">spec</span>:
+      <span class="c-key">containers</span>:
+      - <span class="c-key">name</span>: model
+        <span class="c-key">resources</span>:
+          <span class="c-key">requests</span>: { cpu: <span class="c-str">"500m"</span>, memory: <span class="c-str">1Gi</span> }
+          <span class="c-key">limits</span>:   { cpu: <span class="c-str">"2"</span>,    memory: <span class="c-str">2Gi</span> }
+        <span class="c-key">readinessProbe</span>:
+          <span class="c-key">httpGet</span>: { path: /health, port: <span class="c-num">8080</span> }
+---
+<span class="c-key">kind</span>: HorizontalPodAutoscaler
+<span class="c-key">spec</span>: { minReplicas: <span class="c-num">3</span>, maxReplicas: <span class="c-num">50</span> }</pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — surviving the spike</b>An e-commerce recommender runs 3 pods overnight. At a flash-sale, QPS jumps 15×; the HPA scales to 40 pods in seconds and back down after — paying for capacity only when demand exists, with no human intervention.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C7 / C10</span></div>
+</section>
+
+<!-- ============================================================= C8 · KSERVE -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 7 · Model Serving</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon p"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-purple"><path d="M5 12h14M5 12l4-4M5 12l4 4"/><rect x="15" y="4" width="6" height="16" rx="2"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">KServe</h2><div class="lifecycle">Serving de modèles · serverless inference on Kubernetes</div></div>
+  </div>
+  <p class="section-intro">KServe is a <strong>model-serving layer on Kubernetes</strong> (built on Knative). One <code>InferenceService</code> CRD gives you autoscaling (incl. <strong>scale-to-zero</strong>), canary traffic splitting, a standard inference protocol and payload logging — without writing serving infra.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li>Load models from <strong><code>storageUri</code></strong> (S3/Azure/GCS), not baked images.</li>
+        <li><strong>Scale-to-zero</strong> for spiky / dev endpoints to cut idle cost.</li>
+        <li>Ship safely with <strong><code>canaryTrafficPercent</code></strong>.</li>
+        <li>Split <strong>transformer (pre/post) from predictor</strong> for clean scaling.</li>
+        <li>Enable <strong>payload logging</strong> to feed the drift monitor.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">inferenceservice.yaml</span></div>
+<pre><span class="c-key">apiVersion</span>: serving.kserve.io/v1beta1
+<span class="c-key">kind</span>: InferenceService
+<span class="c-key">metadata</span>: { name: churn }
+<span class="c-key">spec</span>:
+  <span class="c-key">predictor</span>:
+    <span class="c-key">minReplicas</span>: <span class="c-num">0</span>      <span class="c-com"># scale to zero</span>
+    <span class="c-key">maxReplicas</span>: <span class="c-num">20</span>
+    <span class="c-key">canaryTrafficPercent</span>: <span class="c-num">10</span>
+    <span class="c-key">model</span>:
+      <span class="c-key">modelFormat</span>: { name: sklearn }
+      <span class="c-key">storageUri</span>: <span class="c-str">"s3://ml/churn/v7"</span></pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — safe, cheap rollout</b>A team ships model <code>v7</code> at <code>canaryTrafficPercent: 10</code>. KServe routes 10% of live traffic to it; they watch latency &amp; business metrics in Grafana for an hour, then promote to 100% — or roll back instantly by editing one field. Off-hours, the endpoint scales to zero and costs nothing.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C8 / C10</span></div>
+</section>
+
+<!-- ============================================================= C9 · PROMETHEUS + GRAFANA -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 8 · Monitoring &amp; Alerting</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon g"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-green"><path d="M3 12h4l2 7 4-14 2 7h6"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">Prometheus &amp; Grafana</h2><div class="lifecycle">Monitoring · metrics, dashboards &amp; alerts</div></div>
+  </div>
+  <p class="section-intro">Prometheus <strong>scrapes &amp; stores time-series metrics</strong>; Grafana <strong>visualizes &amp; alerts</strong>. For ML, go beyond CPU: track the <strong>RED method</strong> (Rate, Errors, Duration) <em>and</em> ML signals — prediction distribution, confidence, drift scores.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li>Expose a <strong><code>/metrics</code></strong> endpoint from the serving app.</li>
+        <li>Track <strong>RED</strong> + ML-specific gauges (drift, mean prediction).</li>
+        <li>Use <strong>histograms</strong> for latency → real <code>p50/p95/p99</code>.</li>
+        <li>Define <strong>alert rules</strong> on SLOs; route via Alertmanager.</li>
+        <li>Keep <strong>dashboards &amp; alerts as code</strong> (provisioned, in Git).</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">serve.py + alert.rules</span></div>
+<pre><span class="c-cmd">from</span> prometheus_client <span class="c-cmd">import</span> Histogram, Gauge
+LAT  = Histogram(<span class="c-str">"infer_seconds"</span>, <span class="c-str">"latency"</span>)
+DRIFT= Gauge(<span class="c-str">"feature_psi"</span>, <span class="c-str">"drift score"</span>)
+
+<span class="c-cmd">@LAT.time</span>()
+<span class="c-cmd">def</span> <span class="c-fn">predict</span>(x): <span class="c-cmd">return</span> model(x)
+
+<span class="c-com"># alert.rules.yml — page on SLO breach</span>
+- <span class="c-key">alert</span>: HighP99Latency
+  <span class="c-key">expr</span>: histogram_quantile(<span class="c-num">0.99</span>,
+        rate(infer_seconds_bucket[<span class="c-num">5</span>m])) &gt; <span class="c-num">0.2</span>
+  <span class="c-key">for</span>: <span class="c-num">10</span>m</pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — catching silent decay</b>A credit model's endpoint stays healthy (200s, low latency) but the <code>feature_psi</code> gauge climbs past 0.2 after a marketing campaign shifts the customer mix. Grafana fires an alert; the team retrains <em>before</em> approval quality drops — days before any customer complaint.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C9 / C10</span></div>
+</section>
+
+<!-- ============================================================= C10 · AZURE ML -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Tool 9 · Managed Industrialization</div><div class="vol-tag">EXPERT</div></div>
+  <div class="tool-head">
+    <span class="ti icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" class="s-blue"><path d="M13 3L4 18h6l-2 3 11-14h-7z"/></svg></span>
+    <div><h2 class="title" style="font-size:34px">Azure Machine Learning</h2><div class="lifecycle">Industrialisation des projets IA · the governed platform</div></div>
+  </div>
+  <p class="section-intro">Azure ML bundles the whole toolchain into one <strong>managed, governed platform</strong>: compute, pipelines, a model registry, managed endpoints with <strong>blue/green</strong>, native MLflow, and built-in RBAC, lineage &amp; Responsible AI. You trade some control for enterprise velocity &amp; compliance.</p>
+
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><div class="card-h"><h3>Expert best practices</h3></div>
+      <ul class="blist">
+        <li>Define everything as <strong>CLI v2 / YAML assets</strong> (jobs, envs, endpoints) in Git.</li>
+        <li>Use <strong>managed online endpoints</strong> with <strong>blue/green deployments</strong>.</li>
+        <li>Track with <strong>native MLflow</strong>; govern via the <strong>model registry</strong>.</li>
+        <li>Auth with <strong>managed identity</strong> + RBAC — no keys in code.</li>
+        <li>Ship the <strong>Responsible AI dashboard</strong> for high-risk models.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">az ml · blue-green deploy</span></div>
+<pre><span class="c-com"># register the MLflow model</span>
+<span class="c-cmd">az</span> ml model create -n churn --type mlflow_model \
+   --path runs:/$RUN/model
+
+<span class="c-com"># green deployment gets 0% traffic first</span>
+<span class="c-cmd">az</span> ml online-deployment create -f green.yml
+<span class="c-cmd">az</span> ml online-endpoint update -n churn \
+   --traffic <span class="c-str">"blue=90 green=10"</span>   <span class="c-com"># canary</span>
+
+<span class="c-com"># promote when green is healthy</span>
+<span class="c-cmd">az</span> ml online-endpoint update -n churn \
+   --traffic <span class="c-str">"green=100"</span></pre>
+    </div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Use case — regulated enterprise speed</b>A bank runs the full lifecycle in Azure ML: pipelines retrain weekly, models register with lineage &amp; a Responsible-AI report for the audit, and managed endpoints shift traffic <code>blue→green</code> with one command and instant rollback — all under enterprise RBAC. Compliance and velocity, together.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">C10 / C10</span></div>
+</section>
+
+</body>
+</html>
