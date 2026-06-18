@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Architecture Atlas · Vol. 01 — Machine Learning Foundations</title>
+<meta name="author" content="Jean Direl" />
+<meta name="description" content="The Complete Enterprise Architecture of the Machine Learning lifecycle — from Business Problem to Continuous Learning. AI Architecture Atlas, Volume 1, by Jean Direl." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/atlas.css" />
+</head>
+<body>
+
+<!-- ============================================================= 01 · COVER -->
+<section class="page cover">
+  <svg class="rings" viewBox="0 0 520 520" fill="none">
+    <circle cx="260" cy="260" r="120" stroke="url(#cg)" stroke-width="1.2" opacity=".7"/>
+    <circle cx="260" cy="260" r="180" stroke="url(#cg)" stroke-width="1" opacity=".5"/>
+    <circle cx="260" cy="260" r="240" stroke="url(#cg)" stroke-width="1" opacity=".3"/>
+    <circle cx="260" cy="140" r="6" fill="#22d3ee"/>
+    <circle cx="380" cy="320" r="5" fill="#a855f7"/>
+    <circle cx="150" cy="360" r="4" fill="#3b82f6"/>
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="520" y2="520">
+      <stop stop-color="#3b82f6"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient></defs>
+  </svg>
+
+  <div class="series"><span class="mark">A</span> AI Architecture Atlas</div>
+
+  <div class="vol-no">Volume 01</div>
+  <h1>Machine Learning<br><span class="hl">Foundations</span></h1>
+  <p class="csub">The Complete Enterprise Architecture — from Business Problem to Continuous Learning.</p>
+
+  <div class="cmeta">
+    <div class="m"><div class="k">Series</div><div class="val">The Complete Visual Guide</div></div>
+    <div class="m"><div class="k">Level</div><div class="val">Engineer → Architect → CTO</div></div>
+    <div class="m"><div class="k">Edition</div><div class="val">2026</div></div>
+  </div>
+
+  <div class="author">
+    <div class="av">JD</div>
+    <div>
+      <div class="n">Jean Direl</div>
+      <div class="r">AI &amp; Data Science Engineer · <a href="https://www.jeandirel.ai">www.jeandirel.ai</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= 02 · TOC -->
+<section class="page grid-bg">
+  <div class="page-head">
+    <div class="kicker"><span class="dot"></span> AI Architecture Atlas · Volume 01</div>
+    <div class="vol-tag">CONTENTS</div>
+  </div>
+
+  <div class="eyebrow">Inside this volume</div>
+  <h2 class="title">Table of Contents</h2>
+  <p class="section-intro">Thirty pages mapping the entire machine learning lifecycle as a single, coherent enterprise system — every component, every workflow, every decision.</p>
+
+  <div class="toc-list">
+    <div class="toc-item"><span class="ti-no">01</span><span class="ti-name">Introduction — Why ML is a system, not a model</span><span class="ti-pg">03</span></div>
+    <div class="toc-item"><span class="ti-no">02</span><span class="ti-name">The Big Architecture — End-to-end lifecycle</span><span class="ti-pg">04</span></div>
+    <div class="toc-item"><span class="ti-no">03</span><span class="ti-name">The 8 phases at a glance</span><span class="ti-pg">05</span></div>
+    <div class="toc-item"><span class="ti-no">04</span><span class="ti-name">Business Problem &amp; Framing</span><span class="ti-pg">06</span></div>
+    <div class="toc-item"><span class="ti-no">05</span><span class="ti-name">Data Engineering &amp; Ingestion</span><span class="ti-pg">07</span></div>
+    <div class="toc-item"><span class="ti-no">06</span><span class="ti-name">Feature Engineering</span><span class="ti-pg">08</span></div>
+    <div class="toc-item"><span class="ti-no">07</span><span class="ti-name">Model Training &amp; Experimentation</span><span class="ti-pg">09</span></div>
+    <div class="toc-item"><span class="ti-no">08</span><span class="ti-name">Model Evaluation &amp; Validation</span><span class="ti-pg">10</span></div>
+    <div class="toc-item"><span class="ti-no">09</span><span class="ti-name">Deployment &amp; Serving</span><span class="ti-pg">11</span></div>
+    <div class="toc-item"><span class="ti-no">10</span><span class="ti-name">Monitoring &amp; Observability</span><span class="ti-pg">12</span></div>
+    <div class="toc-item"><span class="ti-no">11</span><span class="ti-name">Continuous Learning loop</span><span class="ti-pg">13</span></div>
+    <div class="toc-item"><span class="ti-no">12</span><span class="ti-name">Workflow — Training pipeline</span><span class="ti-pg">14</span></div>
+    <div class="toc-item"><span class="ti-no">13</span><span class="ti-name">Workflow — Serving &amp; CI/CD/CT</span><span class="ti-pg">15</span></div>
+    <div class="toc-item"><span class="ti-no">14</span><span class="ti-name">Decision tree — Do you need ML?</span><span class="ti-pg">16</span></div>
+    <div class="toc-item"><span class="ti-no">15</span><span class="ti-name">Decision tree — Deployment pattern</span><span class="ti-pg">17</span></div>
+    <div class="toc-item"><span class="ti-no">16</span><span class="ti-name">Comparison — Learning paradigms</span><span class="ti-pg">18</span></div>
+    <div class="toc-item"><span class="ti-no">17</span><span class="ti-name">Comparison — Bias / Variance</span><span class="ti-pg">19</span></div>
+    <div class="toc-item"><span class="ti-no">18</span><span class="ti-name">Best Practices</span><span class="ti-pg">20</span></div>
+    <div class="toc-item"><span class="ti-no">19</span><span class="ti-name">Anti-patterns</span><span class="ti-pg">21</span></div>
+    <div class="toc-item"><span class="ti-no">20</span><span class="ti-name">Common mistakes</span><span class="ti-pg">22</span></div>
+    <div class="toc-item"><span class="ti-no">21</span><span class="ti-name">Governance, Security &amp; Responsible AI</span><span class="ti-pg">23</span></div>
+    <div class="toc-item"><span class="ti-no">22</span><span class="ti-name">Enterprise Examples</span><span class="ti-pg">24</span></div>
+    <div class="toc-item"><span class="ti-no">23</span><span class="ti-name">Open-source ecosystem</span><span class="ti-pg">25</span></div>
+    <div class="toc-item"><span class="ti-no">24</span><span class="ti-name">Cloud ecosystem</span><span class="ti-pg">26</span></div>
+    <div class="toc-item"><span class="ti-no">25</span><span class="ti-name">Interview Questions</span><span class="ti-pg">27</span></div>
+    <div class="toc-item"><span class="ti-no">26</span><span class="ti-name">Learning Roadmap</span><span class="ti-pg">28</span></div>
+    <div class="toc-item"><span class="ti-no">27</span><span class="ti-name">Summary &amp; References</span><span class="ti-pg">29</span></div>
+  </div>
+
+  <div class="page-foot">
+    <div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div>
+    <a href="https://www.jeandirel.ai">www.jeandirel.ai</a>
+    <span class="pg">02 / 30</span>
+  </div>
+</section>
+
+<!-- ============================================================= 03 · INTRO -->
+<section class="page grid-bg">
+  <div class="page-head">
+    <div class="kicker"><span class="dot"></span> Introduction</div>
+    <div class="vol-tag">VOL 01</div>
+  </div>
+
+  <div class="eyebrow">Why this volume exists</div>
+  <h2 class="title">Machine Learning is a <span class="gradient-text">system</span>, not a model</h2>
+  <p class="section-intro">A trained model is roughly <strong>5–10% of a production ML system</strong>. The other 90% — data pipelines, features, serving, monitoring, governance — is where value is created and where projects fail. This volume treats ML as an <strong>enterprise architecture</strong> with a lifecycle, not a notebook with an accuracy score.</p>
+
+  <div class="grid g3 mt-s">
+    <div class="card glow-blue">
+      <div class="card-h"><span class="icon b">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-blue"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+      </span><h3>The 90% problem</h3></div>
+      <p>Models are easy; the surrounding system is hard. Most ML value &mdash; and most failure &mdash; lives in data, infrastructure and operations, not the algorithm.</p>
+    </div>
+    <div class="card glow-cyan">
+      <div class="card-h"><span class="icon c">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-cyan"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg>
+      </span><h3>One mental model</h3></div>
+      <p>Eight phases, one feedback loop. Every later volume &mdash; RAG, Agents, LLMOps &mdash; is a specialization of the architecture you learn here.</p>
+    </div>
+    <div class="card glow-purple">
+      <div class="card-h"><span class="icon p">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-purple"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span><h3>Production-grade</h3></div>
+      <p>Written for the engineer who ships: best practices, anti-patterns, governance, security and the exact tools used at scale.</p>
+    </div>
+  </div>
+
+  <div class="grid g4 mt-m">
+    <div class="card stat"><div class="v">~88%</div><div class="l">ML projects never reach production*</div></div>
+    <div class="card stat"><div class="v">8</div><div class="l">lifecycle phases, 1 closed loop</div></div>
+    <div class="card stat"><div class="v">3</div><div class="l">clouds mapped to every phase</div></div>
+    <div class="card stat"><div class="v">40+</div><div class="l">enterprise tools referenced</div></div>
+  </div>
+
+  <div class="callout tip mt-m">
+    <svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-cyan" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>
+    <div class="ct"><b>How to read this volume</b>Each page answers six questions: why the component exists, the problem it solves, how it works, best practices, common mistakes, and the enterprise tools that implement it. Read it once end-to-end, then keep it as a reference.</div>
+  </div>
+
+  <p class="small muted mt-s">*Directional figure widely cited across Gartner / VentureBeat industry surveys; treat as an order-of-magnitude reminder that operationalization &mdash; not modeling &mdash; is the bottleneck.</p>
+
+  <div class="page-foot">
+    <div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div>
+    <a href="https://www.jeandirel.ai">www.jeandirel.ai</a>
+    <span class="pg">03 / 30</span>
+  </div>
+</section>
+
+<!-- ============================================================= 04 · BIG ARCHITECTURE -->
+<section class="page">
+  <div class="page-head">
+    <div class="kicker"><span class="dot"></span> The Big Architecture</div>
+    <div class="vol-tag">HERO</div>
+  </div>
+
+  <div class="eyebrow">The end-to-end system</div>
+  <h2 class="title">The Machine Learning Lifecycle</h2>
+  <p class="section-intro">A single closed loop from business problem to business impact. Data flows right; learning flows back. Read it in under 30 seconds, then spend the rest of the volume on each block.</p>
+
+  <div class="diagram" style="margin-top:6px">
+    <svg viewBox="0 0 928 720" role="img" aria-label="End-to-end machine learning lifecycle architecture">
+      <defs>
+        <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+        <linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+        <marker id="arp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a855f7"/></marker>
+      </defs>
+
+      <!-- swimlane labels -->
+      <text x="20" y="40" class="axis-label" font-size="13">FOUNDATION</text>
+      <text x="20" y="250" class="axis-label" font-size="13">BUILD &amp; TRAIN</text>
+      <text x="20" y="470" class="axis-label" font-size="13">OPERATE</text>
+
+      <!-- ROW 1: foundation -->
+      <g>
+        <rect x="40" y="55" width="190" height="92" rx="16" fill="url(#gb)" filter="url(#soft)"/>
+        <text x="135" y="95" text-anchor="middle" class="node-label" font-size="17">1 · Business</text>
+        <text x="135" y="118" text-anchor="middle" class="node-sub" font-size="12.5">Problem &amp; Framing</text>
+
+        <rect x="370" y="55" width="190" height="92" rx="16" fill="url(#gb)" filter="url(#soft)"/>
+        <text x="465" y="95" text-anchor="middle" class="node-label" font-size="17">2 · Data</text>
+        <text x="465" y="118" text-anchor="middle" class="node-sub" font-size="12.5">Engineering &amp; Ingestion</text>
+
+        <rect x="700" y="55" width="190" height="92" rx="16" fill="url(#gc)" filter="url(#soft)"/>
+        <text x="795" y="95" text-anchor="middle" class="node-label" font-size="17">3 · Features</text>
+        <text x="795" y="118" text-anchor="middle" class="node-sub" font-size="12.5">Engineering &amp; Store</text>
+      </g>
+
+      <!-- ROW 2: build & train -->
+      <g>
+        <rect x="700" y="275" width="190" height="92" rx="16" fill="url(#gc)" filter="url(#soft)"/>
+        <text x="795" y="315" text-anchor="middle" class="node-label" font-size="17">4 · Training</text>
+        <text x="795" y="338" text-anchor="middle" class="node-sub" font-size="12.5">&amp; Experimentation</text>
+
+        <rect x="370" y="275" width="190" height="92" rx="16" fill="url(#gp)" filter="url(#soft)"/>
+        <text x="465" y="315" text-anchor="middle" class="node-label" font-size="17">5 · Evaluation</text>
+        <text x="465" y="338" text-anchor="middle" class="node-sub" font-size="12.5">&amp; Validation</text>
+
+        <rect x="40" y="275" width="190" height="92" rx="16" fill="url(#gp)" filter="url(#soft)"/>
+        <text x="135" y="315" text-anchor="middle" class="node-label" font-size="17">6 · Deployment</text>
+        <text x="135" y="338" text-anchor="middle" class="node-sub" font-size="12.5">&amp; Serving</text>
+      </g>
+
+      <!-- ROW 3: operate -->
+      <g>
+        <rect x="40" y="495" width="190" height="92" rx="16" fill="url(#gg)" filter="url(#soft)"/>
+        <text x="135" y="535" text-anchor="middle" class="node-label" font-size="17">7 · Monitoring</text>
+        <text x="135" y="558" text-anchor="middle" class="node-sub" font-size="12.5">&amp; Observability</text>
+
+        <rect x="370" y="495" width="190" height="92" rx="16" fill="url(#gg)" filter="url(#soft)"/>
+        <text x="465" y="535" text-anchor="middle" class="node-label" font-size="17">8 · Continuous</text>
+        <text x="465" y="558" text-anchor="middle" class="node-sub" font-size="12.5">Learning / Retrain</text>
+
+        <rect x="700" y="495" width="190" height="92" rx="16" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5 6"/>
+        <text x="795" y="535" text-anchor="middle" class="node-label" font-size="17" fill="#34d399">Business</text>
+        <text x="795" y="558" text-anchor="middle" class="node-sub" font-size="12.5">Impact &amp; Value</text>
+      </g>
+
+      <!-- connectors row1 -->
+      <path d="M230 101 H370" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar)"/>
+      <path d="M560 101 H700" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- row1 -> row2 (right side down) -->
+      <path d="M795 147 V275" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- connectors row2 (right to left) -->
+      <path d="M700 321 H560" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar)"/>
+      <path d="M370 321 H230" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- row2 -> row3 (left side down) -->
+      <path d="M135 367 V495" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- connectors row3 -->
+      <path d="M230 541 H370" class="flow-dotted" stroke="#34d399" stroke-width="2.5" marker-end="url(#ar)"/>
+      <path d="M560 541 H700" class="flow-dotted" stroke="#34d399" stroke-width="2.5" marker-end="url(#ar)"/>
+
+      <!-- FEEDBACK LOOP : continuous learning -> data (big purple curve) -->
+      <path d="M465 495 C 465 430, 250 430, 250 250 C 250 200, 320 175, 370 147" fill="none"
+            class="flow-dotted" stroke="#a855f7" stroke-width="2.8" marker-end="url(#arp)"/>
+      <text x="300" y="430" class="node-sub" font-size="12.5" fill="#c084fc" font-weight="700">retrain on fresh / labelled data</text>
+
+      <!-- monitoring -> training (drift triggers retrain) -->
+      <path d="M225 541 C 300 600, 760 620, 795 587 C 850 560, 845 410, 795 367" fill="none"
+            class="flow-dotted" stroke="#a855f7" stroke-width="2.5" marker-end="url(#arp)"/>
+      <text x="470" y="635" class="node-sub" font-size="12.5" fill="#c084fc" font-weight="700">drift / decay → trigger pipeline</text>
+
+      <!-- governance band -->
+      <rect x="40" y="668" width="850" height="40" rx="12" fill="none" stroke="#5c6885" stroke-width="1.2" stroke-dasharray="2 7"/>
+      <text x="465" y="693" text-anchor="middle" class="axis-label" font-size="12.5">CROSS-CUTTING · Governance · Security · Lineage · Cost · Responsible AI</text>
+    </svg>
+  </div>
+
+  <div class="page-foot">
+    <div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div>
+    <a href="https://www.jeandirel.ai">www.jeandirel.ai</a>
+    <span class="pg">04 / 30</span>
+  </div>
+</section>
+
+<!-- ============================================================= 05 · 8 PHASES GLANCE -->
+<section class="page grid-bg">
+  <div class="page-head">
+    <div class="kicker"><span class="dot"></span> Orientation</div>
+    <div class="vol-tag">MAP</div>
+  </div>
+  <div class="eyebrow">The lifecycle, decomposed</div>
+  <h2 class="title">The 8 phases at a glance</h2>
+  <p class="section-intro">Each phase has an owner, an input, an output and a failure mode. Master the handoffs and you master ML systems.</p>
+
+  <div class="grid g2" style="gap:14px">
+    <div class="card glow-blue"><span class="num">01</span><div class="card-h"><span class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-blue"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Business &amp; Framing</h3></div><p>Turn a business goal into an ML task with a measurable objective. <strong>Output:</strong> problem statement + success metric.</p></div>
+    <div class="card glow-blue"><span class="num">02</span><div class="card-h"><span class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-blue"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></span><h3>Data Engineering</h3></div><p>Ingest, validate and version trustworthy data. <strong>Output:</strong> clean, governed, queryable datasets.</p></div>
+    <div class="card glow-cyan"><span class="num">03</span><div class="card-h"><span class="icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-cyan"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><h3>Feature Engineering</h3></div><p>Transform raw data into predictive signals, served consistently online &amp; offline. <strong>Output:</strong> features.</p></div>
+    <div class="card glow-cyan"><span class="num">04</span><div class="card-h"><span class="icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-cyan"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Training</h3></div><p>Fit and tune models against features; track every experiment. <strong>Output:</strong> a versioned candidate model.</p></div>
+    <div class="card glow-purple"><span class="num">05</span><div class="card-h"><span class="icon p"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-purple"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><h3>Evaluation</h3></div><p>Prove the model is good, fair and robust before release. <strong>Output:</strong> a go / no-go decision.</p></div>
+    <div class="card glow-purple"><span class="num">06</span><div class="card-h"><span class="icon p"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-purple"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><h3>Deployment</h3></div><p>Serve predictions reliably &mdash; batch, online or edge. <strong>Output:</strong> a live, monitored endpoint.</p></div>
+    <div class="card glow-blue" style="background:linear-gradient(160deg,rgba(52,211,153,.10),transparent 70%),var(--bg-2)"><span class="num">07</span><div class="card-h"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-green"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><h3>Monitoring</h3></div><p>Watch data drift, model decay, latency &amp; cost. <strong>Output:</strong> alerts &amp; retraining triggers.</p></div>
+    <div class="card glow-blue" style="background:linear-gradient(160deg,rgba(52,211,153,.10),transparent 70%),var(--bg-2)"><span class="num">08</span><div class="card-h"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-green"><path d="M21 2v6h-6M3 22v-6h6"/><path d="M21 8A9 9 0 003.5 9M3 16a9 9 0 0017.5-1"/></svg></span><h3>Continuous Learning</h3></div><p>Close the loop: feed reality back into data &amp; training. <strong>Output:</strong> a system that improves.</p></div>
+  </div>
+
+  <div class="page-foot">
+    <div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div>
+    <a href="https://www.jeandirel.ai">www.jeandirel.ai</a>
+    <span class="pg">05 / 30</span>
+  </div>
+</section>
+
+<!-- ============================================================= 06 · PHASE 1 BUSINESS -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 1 · Foundation</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">From goal to ML task</div>
+  <h2 class="title">Business Problem &amp; Framing</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> 80% of failed ML projects fail here &mdash; the wrong problem solved beautifully. This phase converts a fuzzy business goal into a precise learning task with a metric you can defend.</p>
+
+  <div class="grid g2">
+    <div class="col" style="gap:14px">
+      <div class="card">
+        <div class="card-h"><h3>How it works</h3></div>
+        <ul class="blist">
+          <li><strong>Define the decision</strong> the model will inform &mdash; not the model itself.</li>
+          <li><strong>Choose the ML task:</strong> classification, regression, ranking, clustering, generation.</li>
+          <li><strong>Pick an offline metric</strong> (AUC, F1, MAE) that proxies the <strong>online business KPI</strong> (revenue, churn, NPS).</li>
+          <li><strong>Establish a baseline</strong> — heuristic or current process — to beat.</li>
+          <li><strong>Set guardrails:</strong> latency, cost, fairness, explainability budgets.</li>
+        </ul>
+      </div>
+      <div class="callout tip">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div class="ct"><b>Pro tip — the metric gap</b>Always document the link between the offline metric and the business KPI. A model that improves AUC but not revenue is a science project, not a product.</div>
+      </div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="callout good">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg>
+        <div class="ct"><b>Best practice</b>Write a one-page <strong>ML design doc</strong>: problem, baseline, metric, data, constraints, risks. If you can't fill it, you're not ready to model.</div>
+      </div>
+      <div class="callout bad">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <div class="ct"><b>Common mistake</b>Starting with "let's use ML" instead of "here's the decision and its cost". Many problems are better solved by a rule, a SQL query, or better UX.</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Real-world example</h3></div>
+        <p>A bank wants to "reduce fraud". Framed: <strong>binary classification</strong> on transactions, metric <strong>precision@recall=0.9</strong> (catch 90% of fraud while limiting false declines), constraint <strong>&lt;100&nbsp;ms</strong> at the payment gateway.</p>
+      </div>
+      <div class="tag-row">
+        <span class="pill b">Decision-first</span><span class="pill c">Baseline</span><span class="pill p">Metric ↔ KPI</span><span class="pill g">Design doc</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn mt-m">
+    <svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#fbbf24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+    <div class="ct"><b>Links to other phases</b>The metric chosen here defines <strong>Evaluation (Phase 5)</strong>; the constraints (latency, cost) define <strong>Deployment (Phase 6)</strong>; the decision cadence defines whether you need <strong>batch or online serving</strong>.</div>
+  </div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">06 / 30</span></div>
+</section>
+
+<!-- ============================================================= 07 · PHASE 2 DATA -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 2 · Foundation</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">Garbage in, garbage out — at scale</div>
+  <h2 class="title">Data Engineering &amp; Ingestion</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> models are a function of their data. This phase delivers data that is <strong>available, trustworthy, versioned and governed</strong> — the substrate everything else depends on.</p>
+
+  <div class="diagram" style="margin:4px 0 18px">
+    <svg viewBox="0 0 928 150" aria-label="Data ingestion flow">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker></defs>
+      <g font-size="13.5">
+        <rect x="0"   y="35" width="150" height="80" rx="14" fill="#0f1524" stroke="#3b82f6"/><text x="75" y="70" text-anchor="middle" class="node-label">Sources</text><text x="75" y="92" text-anchor="middle" class="node-sub" font-size="11.5">DB · API · IoT · Logs</text>
+        <rect x="195" y="35" width="150" height="80" rx="14" fill="#0f1524" stroke="#22d3ee"/><text x="270" y="70" text-anchor="middle" class="node-label">Ingest</text><text x="270" y="92" text-anchor="middle" class="node-sub" font-size="11.5">Batch / Stream</text>
+        <rect x="390" y="35" width="150" height="80" rx="14" fill="#0f1524" stroke="#22d3ee"/><text x="465" y="70" text-anchor="middle" class="node-label">Lake / Warehouse</text><text x="465" y="92" text-anchor="middle" class="node-sub" font-size="11.5">Bronze→Silver→Gold</text>
+        <rect x="585" y="35" width="150" height="80" rx="14" fill="#0f1524" stroke="#a855f7"/><text x="660" y="70" text-anchor="middle" class="node-label">Validate</text><text x="660" y="92" text-anchor="middle" class="node-sub" font-size="11.5">Schema · Quality</text>
+        <rect x="780" y="35" width="148" height="80" rx="14" fill="#0f1524" stroke="#34d399"/><text x="854" y="70" text-anchor="middle" class="node-label">Versioned</text><text x="854" y="92" text-anchor="middle" class="node-sub" font-size="11.5">Lineage · Catalog</text>
+      </g>
+      <path d="M150 75 H195" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar2)"/>
+      <path d="M345 75 H390" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar2)"/>
+      <path d="M540 75 H585" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar2)"/>
+      <path d="M735 75 H780" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#ar2)"/>
+    </svg>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><div class="card-h"><h3>Batch vs Streaming</h3></div><p><strong>Batch (ELT):</strong> hourly/daily, cheap, simple — most ML. <strong>Streaming:</strong> sub-second, for fraud, recommendations, IoT. Many systems are <strong>hybrid (Lakehouse)</strong>.</p></div>
+    <div class="card"><div class="card-h"><h3>The medallion model</h3></div><p><strong>Bronze</strong> = raw, immutable. <strong>Silver</strong> = cleaned &amp; conformed. <strong>Gold</strong> = business-ready aggregates. Clear contracts between layers.</p></div>
+    <div class="card"><div class="card-h"><h3>Quality gates</h3></div><p>Validate schema, ranges, nulls, freshness and volume <strong>before</strong> data reaches training. A bad row caught here saves a bad model later.</p></div>
+  </div>
+
+  <div class="grid g2 mt-m">
+    <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>Treat data like code: <strong>version it (DVC/Delta), test it (Great Expectations), and track lineage</strong> (OpenLineage / Unity Catalog). Reproducibility starts here.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Common mistake</b>Silent schema drift &mdash; an upstream column changes type and your pipeline keeps running on garbage. Enforce schema contracts and fail loudly.</div></div>
+  </div>
+
+  <div class="tag-row mt-m">
+    <span class="pill c">Spark</span><span class="pill c">Kafka / Flink</span><span class="pill b">Airflow / Dagster</span><span class="pill p">dbt</span><span class="pill g">Delta / Iceberg</span><span class="pill">Great Expectations</span><span class="pill">DVC</span>
+  </div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">07 / 30</span></div>
+</section>
+
+<!-- ============================================================= 08 · PHASE 3 FEATURES -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 3 · Build</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">Where domain knowledge becomes signal</div>
+  <h2 class="title">Feature Engineering</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> models learn from features, not raw data. Good features beat fancy models. This phase encodes domain knowledge and guarantees the <strong>same transformation runs in training and in production</strong>.</p>
+
+  <div class="grid g2">
+    <div class="col" style="gap:14px">
+      <div class="card"><div class="card-h"><h3>Core techniques</h3></div>
+        <ul class="blist">
+          <li><strong>Encoding:</strong> one-hot, target, embedding for categoricals.</li>
+          <li><strong>Scaling:</strong> standardize / normalize numerics.</li>
+          <li><strong>Temporal:</strong> lags, rolling windows, time-since-event.</li>
+          <li><strong>Aggregations:</strong> counts, ratios, group statistics.</li>
+          <li><strong>Text / image:</strong> TF-IDF, embeddings, pretrained encoders.</li>
+        </ul>
+      </div>
+      <div class="callout warn"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#fbbf24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div class="ct"><b>The #1 silent killer: leakage</b>Using information not available at prediction time (future data, target-derived features, fitting scalers on the full dataset). It inflates offline scores and collapses in production.</div></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="card glow-cyan"><div class="card-h"><h3>Training/serving skew</h3></div><p>The classic production bug: features computed one way in the training notebook and another way in the serving service. The fix is a <strong>Feature Store</strong> — a single definition serving both <strong>offline (training)</strong> and <strong>online (inference)</strong> with point-in-time correctness.</p></div>
+      <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>Define each feature <strong>once</strong>, version it, and reuse it across models. Features are an organizational asset, not per-project throwaway code.</div></div>
+      <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Common mistake</b>Computing features with future-looking joins (no point-in-time filter), producing labels-in-features leakage that no one catches until live.</div></div>
+    </div>
+  </div>
+
+  <div class="row between aic mt-m">
+    <div class="tag-row"><span class="pill c">Feast</span><span class="pill c">Tecton</span><span class="pill b">Databricks FS</span><span class="pill p">Vertex FS</span><span class="pill g">SageMaker FS</span></div>
+    <span class="small muted">→ Deep dive in <strong>Vol. 03 Feature Engineering</strong> &amp; <strong>Vol. 04 Feature Store</strong></span>
+  </div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">08 / 30</span></div>
+</section>
+
+<!-- ============================================================= 09 · PHASE 4 TRAINING -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 4 · Build</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">Fit, tune, and remember everything</div>
+  <h2 class="title">Model Training &amp; Experimentation</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> to find the function that maps features to the target — and to make that search <strong>reproducible, comparable and trackable</strong>. Training without experiment tracking is gambling.</p>
+
+  <div class="grid g3">
+    <div class="card glow-blue"><div class="card-h"><h3>1 · Split correctly</h3></div><p>Train / validation / test — and for time series, <strong>respect chronology</strong>. Never let test data touch training. Use cross-validation for small data.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><h3>2 · Fit &amp; tune</h3></div><p>Start simple (logistic regression, gradient boosting) as a baseline; escalate to deep learning only when justified. Tune hyperparameters systematically.</p></div>
+    <div class="card glow-purple"><div class="card-h"><h3>3 · Track</h3></div><p>Log params, metrics, code, data version and artifacts for <strong>every run</strong>. A model you can't reproduce is a model you can't trust or deploy.</p></div>
+  </div>
+
+  <div class="grid g2 mt-m">
+    <div class="card"><div class="card-h"><h3>Reproducibility checklist</h3></div>
+      <ul class="blist p">
+        <li>Pinned dependencies &amp; container image</li>
+        <li>Fixed random seeds</li>
+        <li>Versioned data + feature snapshot</li>
+        <li>Logged hyperparameters &amp; git SHA</li>
+        <li>Registered, signed model artifact</li>
+      </ul>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>Establish a <strong>strong baseline first</strong>. If a gradient-boosted tree gets you 95% of the value at 5% of the cost, the deep model needs to justify itself.</div></div>
+      <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Common mistake</b>Tuning hyperparameters on the test set (information leakage), then being shocked when live performance is worse. Tune on validation; touch test once.</div></div>
+    </div>
+  </div>
+
+  <div class="tag-row mt-m">
+    <span class="pill b">scikit-learn</span><span class="pill c">XGBoost / LightGBM</span><span class="pill p">PyTorch</span><span class="pill p">TensorFlow</span><span class="pill g">MLflow</span><span class="pill">Weights &amp; Biases</span><span class="pill">Optuna / Ray Tune</span>
+  </div>
+  <p class="small muted mt-s">→ Deep dives: <strong>Vol. 05 Model Training</strong>, <strong>Vol. 07 Hyperparameter Optimization</strong>, <strong>Vol. 12 MLflow</strong>.</p>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">09 / 30</span></div>
+</section>
+
+<!-- ============================================================= 10 · PHASE 5 EVALUATION -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 5 · Build</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">Prove it before you ship it</div>
+  <h2 class="title">Model Evaluation &amp; Validation</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> accuracy alone lies. This phase validates that a model is <strong>good, fair, robust and aligned to the business metric</strong> — and produces an auditable go / no-go decision.</p>
+
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><h3>Metrics by task</h3></div>
+      <table class="atlas"><thead><tr><th>Task</th><th>Use</th></tr></thead><tbody>
+        <tr><td><strong>Classification</strong></td><td>Precision, Recall, F1, ROC-AUC, PR-AUC</td></tr>
+        <tr><td><strong>Imbalanced</strong></td><td>PR-AUC, MCC, recall@k (not accuracy)</td></tr>
+        <tr><td><strong>Regression</strong></td><td>MAE, RMSE, MAPE, R²</td></tr>
+        <tr><td><strong>Ranking</strong></td><td>NDCG, MAP, MRR</td></tr>
+        <tr><td><strong>Probabilistic</strong></td><td>Log-loss, Brier, calibration</td></tr>
+      </tbody></table>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="card glow-purple"><div class="card-h"><h3>Beyond a single number</h3></div>
+        <ul class="blist p">
+          <li><strong>Slice analysis</strong> — performance per segment, not just average.</li>
+          <li><strong>Fairness</strong> — error parity across protected groups.</li>
+          <li><strong>Robustness</strong> — noise, shift, adversarial inputs.</li>
+          <li><strong>Calibration</strong> — do probabilities mean what they say?</li>
+        </ul>
+      </div>
+      <div class="callout warn"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#fbbf24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div class="ct"><b>Accuracy paradox</b>On a dataset that is 99% non-fraud, a model that predicts "never fraud" is 99% accurate and 100% useless. Always match the metric to the cost of errors.</div></div>
+    </div>
+  </div>
+
+  <div class="grid g2 mt-m">
+    <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>The real test is <strong>online</strong>: validate offline, then confirm with an <strong>A/B test or shadow deployment</strong> against the business KPI before full rollout.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Common mistake</b>Reporting only aggregate metrics. A model that's 92% accurate overall but 60% for your most valuable segment is a liability hiding behind an average.</div></div>
+  </div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">10 / 30</span></div>
+</section>
+
+<!-- ============================================================= 11 · PHASE 6 DEPLOYMENT -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 6 · Operate</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">From artifact to live value</div>
+  <h2 class="title">Deployment &amp; Serving</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> a model in a registry creates zero value. This phase exposes predictions <strong>reliably, at the right latency and cost</strong>, with safe release mechanics.</p>
+
+  <div class="grid g4">
+    <div class="card glow-blue"><div class="card-h"><h3>Batch</h3></div><p>Score large sets on a schedule. Cheap, simple. <strong>e.g.</strong> nightly churn scores.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><h3>Online / Real-time</h3></div><p>REST/gRPC endpoint, low latency. <strong>e.g.</strong> fraud check at checkout.</p></div>
+    <div class="card glow-purple"><div class="card-h"><h3>Streaming</h3></div><p>Score events on a bus continuously. <strong>e.g.</strong> clickstream personalization.</p></div>
+    <div class="card" style="background:linear-gradient(160deg,rgba(52,211,153,.10),transparent 70%),var(--bg-2)"><div class="card-h"><h3>Edge / On-device</h3></div><p>Run on phone/IoT. Offline, private, ultra-low latency. <strong>e.g.</strong> on-device vision.</p></div>
+  </div>
+
+  <div class="grid g2 mt-m">
+    <div class="card"><div class="card-h"><h3>Safe-release patterns</h3></div>
+      <ul class="blist">
+        <li><strong>Shadow:</strong> serve live traffic, log predictions, don't act — validate silently.</li>
+        <li><strong>Canary:</strong> route 1–5% of traffic, watch metrics, ramp gradually.</li>
+        <li><strong>Blue/Green:</strong> instant switch + instant rollback.</li>
+        <li><strong>A/B:</strong> compare models against the business KPI.</li>
+      </ul>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>Package the model + preprocessing in a <strong>container</strong>, expose a versioned API, and make <strong>rollback a one-click operation</strong>. Always ship behind a flag.</div></div>
+      <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Common mistake</b>"Big bang" 100% releases with no canary and no rollback plan. The first sign of trouble is angry users, not a dashboard.</div></div>
+    </div>
+  </div>
+
+  <div class="tag-row mt-m">
+    <span class="pill b">Docker</span><span class="pill c">Kubernetes</span><span class="pill p">KServe / Seldon</span><span class="pill g">BentoML</span><span class="pill">Triton</span><span class="pill">TorchServe</span><span class="pill">ONNX Runtime</span>
+  </div>
+  <p class="small muted mt-s">→ Deep dives: <strong>Vol. 13 Docker</strong>, <strong>Vol. 14 Kubernetes</strong>, <strong>Vol. 10 CI/CD</strong>.</p>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">11 / 30</span></div>
+</section>
+
+<!-- ============================================================= 12 · PHASE 7 MONITORING -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 7 · Operate</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">Models decay silently</div>
+  <h2 class="title">Monitoring &amp; Observability</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> unlike code, a model can fail without throwing a single error — the world simply changes underneath it. Monitoring detects <strong>drift and decay</strong> before they cost money.</p>
+
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><h3>Four layers to watch</h3></div>
+      <ul class="blist">
+        <li><strong>Operational:</strong> latency, throughput, errors, cost.</li>
+        <li><strong>Data drift:</strong> input distribution shifts (PSI, KS-test).</li>
+        <li><strong>Concept drift:</strong> the X→y relationship changes.</li>
+        <li><strong>Model quality:</strong> live metrics once labels arrive.</li>
+      </ul>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 440 230" aria-label="Model performance decay over time">
+        <defs><linearGradient id="dec" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#34d399"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>
+        <line x1="50" y1="20" x2="50" y2="190" stroke="#232c45"/><line x1="50" y1="190" x2="420" y2="190" stroke="#232c45"/>
+        <text x="20" y="30" class="axis-label" font-size="11" transform="rotate(-90 20,30)" style="text-anchor:middle">QUALITY</text>
+        <text x="235" y="218" class="axis-label" font-size="11" text-anchor="middle">TIME IN PRODUCTION →</text>
+        <line x1="50" y1="55" x2="420" y2="55" stroke="#fbbf24" stroke-dasharray="4 5" stroke-width="1.3"/>
+        <text x="412" y="48" class="node-sub" font-size="10.5" text-anchor="end" fill="#fbbf24">SLA threshold</text>
+        <path d="M50 45 C 150 50, 230 70, 300 110 C 350 140, 390 165, 420 175" fill="none" stroke="url(#dec)" stroke-width="3"/>
+        <circle cx="300" cy="110" r="5" fill="#fbbf24"/>
+        <text x="300" y="100" class="node-sub" font-size="10.5" text-anchor="middle" fill="#fbbf24">drift detected</text>
+        <path d="M300 110 C 320 70, 340 55, 360 50" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="3 4"/>
+        <text x="375" y="46" class="node-sub" font-size="10.5" fill="#34d399">retrain</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid g2 mt-m">
+    <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>Monitor <strong>inputs before outputs</strong> — drift on features is an early-warning signal you get <em>before</em> ground-truth labels (and damage) arrive.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Common mistake</b>Monitoring only infra (CPU/latency) and assuming the model is fine. The endpoint can be 100% healthy while the predictions are 100% wrong.</div></div>
+  </div>
+
+  <div class="tag-row mt-m">
+    <span class="pill b">Evidently</span><span class="pill c">WhyLabs</span><span class="pill p">Arize</span><span class="pill g">Prometheus / Grafana</span><span class="pill">Fiddler</span>
+  </div>
+  <p class="small muted mt-s">→ Deep dives: <strong>Vol. 15 Monitoring</strong>, <strong>Vol. 16 Data Drift</strong>, <strong>Vol. 17 Concept Drift</strong>.</p>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">12 / 30</span></div>
+</section>
+
+<!-- ============================================================= 13 · PHASE 8 CONTINUOUS LEARNING -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Phase 8 · Operate</div><div class="vol-tag">COMPONENT</div></div>
+  <div class="eyebrow">Closing the loop</div>
+  <h2 class="title">Continuous Learning</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> a static model in a changing world only gets worse. This phase turns the lifecycle into a <strong>self-improving loop</strong> — monitoring triggers retraining, new data flows back in, the system adapts.</p>
+
+  <div class="diagram" style="margin:8px 0 16px">
+    <svg viewBox="0 0 928 180" aria-label="Continuous learning loop">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a855f7"/></marker></defs>
+      <g font-size="13">
+        <rect x="0"   y="50" width="160" height="78" rx="14" fill="#0f1524" stroke="#34d399"/><text x="80" y="85" text-anchor="middle" class="node-label">Monitor</text><text x="80" y="106" text-anchor="middle" class="node-sub" font-size="11">detect drift/decay</text>
+        <rect x="256" y="50" width="160" height="78" rx="14" fill="#0f1524" stroke="#22d3ee"/><text x="336" y="85" text-anchor="middle" class="node-label">Trigger</text><text x="336" y="106" text-anchor="middle" class="node-sub" font-size="11">scheduled / threshold</text>
+        <rect x="512" y="50" width="160" height="78" rx="14" fill="#0f1524" stroke="#a855f7"/><text x="592" y="85" text-anchor="middle" class="node-label">Retrain</text><text x="592" y="106" text-anchor="middle" class="node-sub" font-size="11">fresh + labelled data</text>
+        <rect x="768" y="50" width="160" height="78" rx="14" fill="#0f1524" stroke="#3b82f6"/><text x="848" y="85" text-anchor="middle" class="node-label">Validate &amp; Ship</text><text x="848" y="106" text-anchor="middle" class="node-sub" font-size="11">auto-gated release</text>
+      </g>
+      <path d="M160 89 H256" class="flow-dotted" stroke="#a855f7" stroke-width="2.5" marker-end="url(#ar3)"/>
+      <path d="M416 89 H512" class="flow-dotted" stroke="#a855f7" stroke-width="2.5" marker-end="url(#ar3)"/>
+      <path d="M672 89 H768" class="flow-dotted" stroke="#a855f7" stroke-width="2.5" marker-end="url(#ar3)"/>
+      <path d="M848 128 C 848 165, 80 165, 80 128" fill="none" class="flow-dotted" stroke="#a855f7" stroke-width="2.5" marker-end="url(#ar3)"/>
+    </svg>
+  </div>
+
+  <div class="grid g3">
+    <div class="card glow-blue"><div class="card-h"><h3>Triggers</h3></div><p><strong>Scheduled</strong> (weekly), <strong>performance-based</strong> (metric &lt; SLA), or <strong>drift-based</strong> (distribution shift). Pick the cheapest that protects the KPI.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><h3>The label problem</h3></div><p>Continuous learning needs fresh ground truth. Plan your <strong>feedback &amp; labelling pipeline</strong> — delayed or biased labels poison the loop.</p></div>
+    <div class="card glow-purple"><div class="card-h"><h3>CT = Continuous Training</h3></div><p>The third "C" of MLOps after CI/CD: an automated pipeline that retrains, validates and promotes models <strong>without a human in the critical path</strong>.</p></div>
+  </div>
+
+  <div class="callout warn mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#fbbf24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div class="ct"><b>Feedback loops can be dangerous</b>A recommender that learns from its own clicks can amplify bias and collapse diversity. Always keep <strong>guardrails, exploration and human review</strong> in automated retraining.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">13 / 30</span></div>
+</section>
+
+<!-- ============================================================= 14 · WORKFLOW TRAINING PIPELINE -->
+<section class="page">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Workflow Diagram</div><div class="vol-tag">PIPELINE</div></div>
+  <div class="eyebrow">Offline · the training pipeline</div>
+  <h2 class="title">How a model is built</h2>
+  <p class="section-intro">An automated, reproducible DAG. Every box is a versioned, testable step; the registry is the handoff point to serving.</p>
+
+  <div class="diagram" style="margin-top:8px">
+    <svg viewBox="0 0 928 560" aria-label="Training pipeline workflow">
+      <defs>
+        <marker id="t-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+        <marker id="t-arp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+        <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0f1524"/><stop offset="1" stop-color="#141b2e"/></linearGradient>
+      </defs>
+
+      <g font-size="14">
+        <rect x="40"  y="40"  width="180" height="86" rx="16" fill="url(#tg)" stroke="#3b82f6"/><text x="130" y="78" text-anchor="middle" class="node-label">Ingest Data</text><text x="130" y="100" text-anchor="middle" class="node-sub" font-size="11.5">versioned snapshot</text>
+        <rect x="374" y="40"  width="180" height="86" rx="16" fill="url(#tg)" stroke="#22d3ee"/><text x="464" y="78" text-anchor="middle" class="node-label">Validate Data</text><text x="464" y="100" text-anchor="middle" class="node-sub" font-size="11.5">schema · quality</text>
+        <rect x="708" y="40"  width="180" height="86" rx="16" fill="url(#tg)" stroke="#22d3ee"/><text x="798" y="78" text-anchor="middle" class="node-label">Build Features</text><text x="798" y="100" text-anchor="middle" class="node-sub" font-size="11.5">from feature store</text>
+
+        <rect x="708" y="230" width="180" height="86" rx="16" fill="url(#tg)" stroke="#a855f7"/><text x="798" y="268" text-anchor="middle" class="node-label">Train + Tune</text><text x="798" y="290" text-anchor="middle" class="node-sub" font-size="11.5">tracked experiments</text>
+        <rect x="374" y="230" width="180" height="86" rx="16" fill="url(#tg)" stroke="#a855f7"/><text x="464" y="268" text-anchor="middle" class="node-label">Evaluate</text><text x="464" y="290" text-anchor="middle" class="node-sub" font-size="11.5">metrics · slices · fairness</text>
+        <rect x="374" y="230" width="180" height="86" rx="16" fill="none"/>
+        <rect x="40"  y="220" width="180" height="106" rx="16" fill="url(#tg)" stroke="#fbbf24" stroke-dasharray="5 5"/><text x="130" y="262" text-anchor="middle" class="node-label" font-size="15">Quality Gate</text><text x="130" y="284" text-anchor="middle" class="node-sub" font-size="11.5">≥ baseline?</text><text x="130" y="302" text-anchor="middle" class="node-sub" font-size="11.5">pass / fail</text>
+
+        <rect x="40"  y="430" width="180" height="86" rx="16" fill="url(#tg)" stroke="#34d399"/><text x="130" y="468" text-anchor="middle" class="node-label">Register Model</text><text x="130" y="490" text-anchor="middle" class="node-sub" font-size="11.5">signed · versioned</text>
+        <rect x="374" y="430" width="514" height="86" rx="16" fill="none" stroke="#34d399" stroke-dasharray="5 6"/><text x="631" y="468" text-anchor="middle" class="node-label" fill="#34d399">→ Handoff to Serving Pipeline (page 15)</text><text x="631" y="490" text-anchor="middle" class="node-sub" font-size="11.5">model + signature + metadata</text>
+      </g>
+
+      <path d="M220 83 H374"  class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#t-ar)"/>
+      <path d="M554 83 H708"  class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#t-ar)"/>
+      <path d="M798 126 V230" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#t-ar)"/>
+      <path d="M708 273 H554" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#t-ar)"/>
+      <path d="M374 273 H220" class="flow-dotted" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#t-ar)"/>
+      <!-- fail loop back to train -->
+      <path d="M130 326 C 130 380, 798 390, 798 316" fill="none" class="flow-dotted" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#t-arp)"/>
+      <text x="455" y="385" text-anchor="middle" class="node-sub" font-size="11.5" fill="#fbbf24">fail → iterate (new features / params)</text>
+      <!-- pass down to register -->
+      <path d="M130 326 V430" class="flow-dotted" stroke="#34d399" stroke-width="2.5" marker-end="url(#t-ar)"/>
+      <text x="150" y="380" class="node-sub" font-size="11.5" fill="#34d399">pass</text>
+      <path d="M220 473 H374" class="flow-dotted" stroke="#34d399" stroke-width="2.5" marker-end="url(#t-ar)"/>
+    </svg>
+  </div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">14 / 30</span></div>
+</section>
+
+<!-- ============================================================= 15 · WORKFLOW SERVING + CI/CD/CT -->
+<section class="page">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Workflow Diagram</div><div class="vol-tag">PIPELINE</div></div>
+  <div class="eyebrow">Online · serving &amp; the three C's of MLOps</div>
+  <h2 class="title">CI / CD / CT</h2>
+  <p class="section-intro">MLOps adds <strong>Continuous Training</strong> to classic CI/CD. Code, data and models each get their own automated, gated path to production.</p>
+
+  <div class="diagram" style="margin-top:6px">
+    <svg viewBox="0 0 928 470" aria-label="CI/CD/CT serving workflow">
+      <defs><marker id="s-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+      <marker id="s-arp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a855f7"/></marker></defs>
+
+      <!-- CI lane -->
+      <rect x="20" y="20" width="888" height="120" rx="16" fill="rgba(59,130,246,.05)" stroke="#1a2236"/>
+      <text x="40" y="48" class="axis-label" font-size="12.5" fill="#60a5fa">CONTINUOUS INTEGRATION</text>
+      <g font-size="13">
+        <rect x="40"  y="60" width="150" height="60" rx="12" fill="#0f1524" stroke="#3b82f6"/><text x="115" y="95" text-anchor="middle" class="node-label">Code commit</text>
+        <rect x="250" y="60" width="150" height="60" rx="12" fill="#0f1524" stroke="#3b82f6"/><text x="325" y="95" text-anchor="middle" class="node-label">Unit + data tests</text>
+        <rect x="460" y="60" width="150" height="60" rx="12" fill="#0f1524" stroke="#3b82f6"/><text x="535" y="95" text-anchor="middle" class="node-label">Build container</text>
+      </g>
+      <path d="M190 90 H250" class="flow-dotted" stroke="#22d3ee" stroke-width="2.3" marker-end="url(#s-ar)"/>
+      <path d="M400 90 H460" class="flow-dotted" stroke="#22d3ee" stroke-width="2.3" marker-end="url(#s-ar)"/>
+
+      <!-- CD lane -->
+      <rect x="20" y="170" width="888" height="120" rx="16" fill="rgba(34,211,238,.05)" stroke="#1a2236"/>
+      <text x="40" y="198" class="axis-label" font-size="12.5" fill="#22d3ee">CONTINUOUS DELIVERY</text>
+      <g font-size="13">
+        <rect x="40"  y="210" width="150" height="60" rx="12" fill="#0f1524" stroke="#22d3ee"/><text x="115" y="245" text-anchor="middle" class="node-label">Deploy staging</text>
+        <rect x="250" y="210" width="150" height="60" rx="12" fill="#0f1524" stroke="#22d3ee"/><text x="325" y="240" text-anchor="middle" class="node-label">Shadow / Canary</text><text x="325" y="258" text-anchor="middle" class="node-sub" font-size="10.5">1–5% traffic</text>
+        <rect x="460" y="210" width="150" height="60" rx="12" fill="#0f1524" stroke="#22d3ee"/><text x="535" y="245" text-anchor="middle" class="node-label">Promote prod</text>
+        <rect x="670" y="210" width="150" height="60" rx="12" fill="#0f1524" stroke="#34d399"/><text x="745" y="240" text-anchor="middle" class="node-label">Serve + Rollback</text><text x="745" y="258" text-anchor="middle" class="node-sub" font-size="10.5">one-click revert</text>
+      </g>
+      <path d="M190 240 H250" class="flow-dotted" stroke="#22d3ee" stroke-width="2.3" marker-end="url(#s-ar)"/>
+      <path d="M400 240 H460" class="flow-dotted" stroke="#22d3ee" stroke-width="2.3" marker-end="url(#s-ar)"/>
+      <path d="M610 240 H670" class="flow-dotted" stroke="#22d3ee" stroke-width="2.3" marker-end="url(#s-ar)"/>
+      <path d="M535 120 V210" class="flow-dotted" stroke="#22d3ee" stroke-width="2.3" marker-end="url(#s-ar)"/>
+
+      <!-- CT lane -->
+      <rect x="20" y="320" width="888" height="120" rx="16" fill="rgba(168,85,247,.05)" stroke="#1a2236"/>
+      <text x="40" y="348" class="axis-label" font-size="12.5" fill="#c084fc">CONTINUOUS TRAINING</text>
+      <g font-size="13">
+        <rect x="40"  y="360" width="170" height="60" rx="12" fill="#0f1524" stroke="#a855f7"/><text x="125" y="395" text-anchor="middle" class="node-label">Drift / schedule</text>
+        <rect x="270" y="360" width="170" height="60" rx="12" fill="#0f1524" stroke="#a855f7"/><text x="355" y="395" text-anchor="middle" class="node-label">Auto-retrain (p.14)</text>
+        <rect x="500" y="360" width="170" height="60" rx="12" fill="#0f1524" stroke="#a855f7"/><text x="585" y="395" text-anchor="middle" class="node-label">Gate + register</text>
+      </g>
+      <path d="M210 390 H270" class="flow-dotted" stroke="#a855f7" stroke-width="2.3" marker-end="url(#s-arp)"/>
+      <path d="M440 390 H500" class="flow-dotted" stroke="#a855f7" stroke-width="2.3" marker-end="url(#s-arp)"/>
+      <!-- CT feeds CD -->
+      <path d="M670 390 C 745 390, 745 300, 745 270" fill="none" class="flow-dotted" stroke="#a855f7" stroke-width="2.3" marker-end="url(#s-arp)"/>
+      <text x="800" y="330" class="node-sub" font-size="11" fill="#c084fc">new model → redeploy</text>
+    </svg>
+  </div>
+
+  <div class="callout good mt-s"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>Version <strong>three things independently</strong> — code (Git), data (DVC/Delta) and models (registry). A production incident should be traceable to an exact triple.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">15 / 30</span></div>
+</section>
+
+<!-- ============================================================= 16 · DECISION TREE: DO YOU NEED ML -->
+<section class="page">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Decision Tree</div><div class="vol-tag">DECIDE</div></div>
+  <div class="eyebrow">The most valuable question in ML</div>
+  <h2 class="title">Do you even need ML?</h2>
+  <p class="section-intro">The senior move is often <em>not</em> using ML. Walk the tree before you write a single line of training code.</p>
+
+  <div class="diagram" style="margin-top:10px">
+    <svg viewBox="0 0 928 540" aria-label="Decision tree: do you need machine learning">
+      <defs>
+        <marker id="d-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c6885"/></marker>
+        <linearGradient id="dq" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a2238"/><stop offset="1" stop-color="#141b2e"/></linearGradient>
+      </defs>
+
+      <!-- decision diamonds (rounded rects with question) -->
+      <g font-size="13.5">
+        <rect x="334" y="20"  width="260" height="64" rx="16" fill="url(#dq)" stroke="#3b82f6"/><text x="464" y="50" text-anchor="middle" class="node-label" font-size="14">Is there a clear, simple rule?</text><text x="464" y="70" text-anchor="middle" class="node-sub" font-size="11">e.g. "flag amount &gt; $X"</text>
+        <rect x="334" y="150" width="260" height="64" rx="16" fill="url(#dq)" stroke="#22d3ee"/><text x="464" y="180" text-anchor="middle" class="node-label" font-size="14">Do you have enough data?</text><text x="464" y="200" text-anchor="middle" class="node-sub" font-size="11">labelled, relevant, sufficient</text>
+        <rect x="334" y="280" width="260" height="64" rx="16" fill="url(#dq)" stroke="#a855f7"/><text x="464" y="310" text-anchor="middle" class="node-label" font-size="14">Can you tolerate errors?</text><text x="464" y="330" text-anchor="middle" class="node-sub" font-size="11">ML is probabilistic, never 100%</text>
+        <rect x="334" y="410" width="260" height="64" rx="16" fill="url(#dq)" stroke="#34d399"/><text x="464" y="440" text-anchor="middle" class="node-label" font-size="14">Does the pattern repeat &amp; scale?</text><text x="464" y="460" text-anchor="middle" class="node-sub" font-size="11">worth automating?</text>
+      </g>
+
+      <!-- terminal outcomes (right side) -->
+      <g font-size="13">
+        <rect x="690" y="28"  width="200" height="48" rx="12" fill="rgba(248,113,113,.08)" stroke="#f87171"/><text x="790" y="58" text-anchor="middle" class="node-label" fill="#fb7185" font-size="13.5">Use rules / heuristics</text>
+        <rect x="690" y="158" width="200" height="48" rx="12" fill="rgba(251,191,36,.08)" stroke="#fbbf24"/><text x="790" y="180" text-anchor="middle" class="node-label" fill="#fbbf24" font-size="13.5">Collect data first</text><text x="790" y="197" text-anchor="middle" class="node-sub" font-size="10.5">instrument · buy · label</text>
+        <rect x="690" y="288" width="200" height="48" rx="12" fill="rgba(251,191,36,.08)" stroke="#fbbf24"/><text x="790" y="310" text-anchor="middle" class="node-label" fill="#fbbf24" font-size="13.5">Add human-in-loop</text><text x="790" y="327" text-anchor="middle" class="node-sub" font-size="10.5">or rethink the bet</text>
+        <rect x="690" y="418" width="200" height="48" rx="12" fill="rgba(248,113,113,.08)" stroke="#f87171"/><text x="790" y="448" text-anchor="middle" class="node-label" fill="#fb7185" font-size="13.5">One-off? Do it manually</text>
+      </g>
+
+      <!-- success terminal -->
+      <rect x="40" y="410" width="240" height="100" rx="16" fill="rgba(52,211,153,.10)" stroke="#34d399" stroke-width="1.6"/>
+      <text x="160" y="450" text-anchor="middle" class="node-label" fill="#34d399" font-size="16">✓ Build with ML</text>
+      <text x="160" y="475" text-anchor="middle" class="node-sub" font-size="12">repeatable, data-rich,</text>
+      <text x="160" y="493" text-anchor="middle" class="node-sub" font-size="12">error-tolerant, scaled</text>
+
+      <!-- NO path down the spine -->
+      <path d="M464 84  V150" class="flow-dotted" stroke="#5c6885" stroke-width="2" marker-end="url(#d-ar)"/><text x="450" y="120" text-anchor="end" class="node-sub" font-size="11.5">NO ↓</text>
+      <path d="M464 214 V280" class="flow-dotted" stroke="#5c6885" stroke-width="2" marker-end="url(#d-ar)"/><text x="450" y="250" text-anchor="end" class="node-sub" font-size="11.5">YES ↓</text>
+      <path d="M464 344 V410" class="flow-dotted" stroke="#5c6885" stroke-width="2" marker-end="url(#d-ar)"/><text x="450" y="380" text-anchor="end" class="node-sub" font-size="11.5">YES ↓</text>
+
+      <!-- branch outs to right (the "off-ramp") -->
+      <path d="M594 52  H690" class="flow-dotted" stroke="#f87171" stroke-width="2" marker-end="url(#d-ar)"/><text x="640" y="42" text-anchor="middle" class="node-sub" font-size="11" fill="#fb7185">YES</text>
+      <path d="M594 182 H690" class="flow-dotted" stroke="#fbbf24" stroke-width="2" marker-end="url(#d-ar)"/><text x="640" y="172" text-anchor="middle" class="node-sub" font-size="11" fill="#fbbf24">NO</text>
+      <path d="M594 312 H690" class="flow-dotted" stroke="#fbbf24" stroke-width="2" marker-end="url(#d-ar)"/><text x="640" y="302" text-anchor="middle" class="node-sub" font-size="11" fill="#fbbf24">NO</text>
+      <path d="M594 442 H690" class="flow-dotted" stroke="#f87171" stroke-width="2" marker-end="url(#d-ar)"/><text x="640" y="432" text-anchor="middle" class="node-sub" font-size="11" fill="#fb7185">NO</text>
+
+      <!-- final YES to success -->
+      <path d="M334 452 H280" class="flow-dotted" stroke="#34d399" stroke-width="2.4" marker-end="url(#d-ar)"/><text x="307" y="442" text-anchor="middle" class="node-sub" font-size="11" fill="#34d399">YES</text>
+    </svg>
+  </div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">16 / 30</span></div>
+</section>
+
+<!-- ============================================================= 17 · DECISION TREE: DEPLOYMENT -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Decision Tree</div><div class="vol-tag">DECIDE</div></div>
+  <div class="eyebrow">Match the pattern to the constraint</div>
+  <h2 class="title">Choosing a deployment pattern</h2>
+  <p class="section-intro">Latency, data freshness and connectivity decide the architecture — not preference.</p>
+
+  <div class="grid g2 mt-s">
+    <table class="atlas"><thead><tr><th>If you need…</th><th>Choose</th><th>Because</th></tr></thead><tbody>
+      <tr><td>Predictions on a schedule, large volumes</td><td><strong>Batch</strong></td><td>Cheapest, simplest, no SLA pressure</td></tr>
+      <tr><td>Per-request answer, &lt; 200&nbsp;ms</td><td><strong>Online (REST/gRPC)</strong></td><td>Interactive, user-facing decisions</td></tr>
+      <tr><td>Reaction to a continuous event stream</td><td><strong>Streaming</strong></td><td>Sub-second on unbounded data</td></tr>
+      <tr><td>Offline / private / ultra-low latency</td><td><strong>Edge</strong></td><td>No round-trip, data stays on device</td></tr>
+      <tr><td>Bursty, spiky, or unpredictable load</td><td><strong>Serverless</strong></td><td>Scale-to-zero, pay-per-call</td></tr>
+    </tbody></table>
+
+    <div class="col" style="gap:14px">
+      <div class="card glow-cyan"><div class="card-h"><h3>The three questions</h3></div>
+        <ul class="blist">
+          <li><strong>How fresh</strong> must the prediction be? (now vs nightly)</li>
+          <li><strong>How fast</strong> must it return? (ms vs minutes)</li>
+          <li><strong>Where</strong> does it run? (cloud vs device)</li>
+        </ul>
+      </div>
+      <div class="callout tip"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>Default to batch</b>If hourly/daily scoring meets the need, ship batch. Online serving multiplies your operational surface — only pay that cost when latency truly demands it.</div></div>
+      <div class="callout warn"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#fbbf24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div class="ct"><b>Hidden cost</b>Online + real-time features means you also need an <strong>online feature store</strong> and streaming infra. The model is the easy part.</div></div>
+    </div>
+  </div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">17 / 30</span></div>
+</section>
+
+<!-- ============================================================= 18 · COMPARISON: PARADIGMS -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Comparison</div><div class="vol-tag">COMPARE</div></div>
+  <div class="eyebrow">The map of learning</div>
+  <h2 class="title">Learning paradigms</h2>
+  <p class="section-intro">Before choosing an algorithm, choose a paradigm. It's dictated by your data and your goal.</p>
+
+  <table class="atlas mt-s"><thead><tr><th>Paradigm</th><th>Data</th><th>Goal</th><th>Examples</th><th>Algorithms</th></tr></thead><tbody>
+    <tr><td><strong>Supervised</strong></td><td>Labelled (X → y)</td><td>Predict known target</td><td>Fraud, churn, pricing</td><td>GBM, linear, NN</td></tr>
+    <tr><td><strong>Unsupervised</strong></td><td>Unlabelled</td><td>Find structure</td><td>Segmentation, anomaly</td><td>k-means, DBSCAN, PCA</td></tr>
+    <tr><td><strong>Self-supervised</strong></td><td>Unlabelled (auto-label)</td><td>Learn representations</td><td>LLMs, embeddings</td><td>Transformers, contrastive</td></tr>
+    <tr><td><strong>Semi-supervised</strong></td><td>Few labels + many not</td><td>Stretch scarce labels</td><td>Medical imaging</td><td>Pseudo-labelling</td></tr>
+    <tr><td><strong>Reinforcement</strong></td><td>Reward signal</td><td>Learn a policy</td><td>Robotics, RLHF, ads</td><td>Q-learning, PPO</td></tr>
+  </tbody></table>
+
+  <div class="grid g3 mt-m">
+    <div class="card glow-blue"><div class="card-h"><h3>Classic ML vs Deep Learning</h3></div><p><strong>Tabular &amp; small data →</strong> gradient boosting usually wins. <strong>Unstructured (image, text, audio) &amp; big data →</strong> deep learning dominates.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><h3>Batch vs Online learning</h3></div><p><strong>Batch:</strong> retrain periodically on full data. <strong>Online:</strong> update incrementally per sample — for non-stationary, high-velocity streams.</p></div>
+    <div class="card glow-purple"><div class="card-h"><h3>Parametric vs Not</h3></div><p><strong>Parametric</strong> (linear, NN): fixed params, fast inference. <strong>Non-parametric</strong> (kNN, trees): flexible, grow with data.</p></div>
+  </div>
+
+  <div class="callout tip mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>Architect's heuristic</b>For 80% of enterprise tabular problems, a well-tuned <strong>gradient-boosted tree (XGBoost/LightGBM)</strong> is the right first — and often final — answer. Reach for deep learning when the data is unstructured.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">18 / 30</span></div>
+</section>
+
+<!-- ============================================================= 19 · COMPARISON: BIAS VARIANCE -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Comparison</div><div class="vol-tag">CORE THEORY</div></div>
+  <div class="eyebrow">The fundamental trade-off</div>
+  <h2 class="title">Bias &amp; Variance</h2>
+  <p class="section-intro">Every model's error decomposes into bias, variance and irreducible noise. Diagnosing which dominates tells you exactly what to do next.</p>
+
+  <div class="grid g2">
+    <div class="diagram">
+      <svg viewBox="0 0 460 300" aria-label="Bias variance tradeoff curve">
+        <line x1="50" y1="20" x2="50" y2="250" stroke="#232c45"/><line x1="50" y1="250" x2="440" y2="250" stroke="#232c45"/>
+        <text x="245" y="285" text-anchor="middle" class="axis-label" font-size="11">MODEL COMPLEXITY →</text>
+        <text x="22" y="135" class="axis-label" font-size="11" transform="rotate(-90 22,135)" style="text-anchor:middle">ERROR</text>
+        <!-- bias decreasing -->
+        <path d="M60 60 C 160 110, 260 200, 430 235" fill="none" stroke="#3b82f6" stroke-width="2.6"/>
+        <text x="120" y="80" class="node-sub" font-size="11" fill="#60a5fa">Bias²</text>
+        <!-- variance increasing -->
+        <path d="M60 240 C 200 230, 300 150, 430 50" fill="none" stroke="#a855f7" stroke-width="2.6"/>
+        <text x="370" y="80" class="node-sub" font-size="11" fill="#c084fc">Variance</text>
+        <!-- total U -->
+        <path d="M60 120 C 180 95, 245 90, 300 105 C 360 122, 410 150, 430 175" fill="none" stroke="#22d3ee" stroke-width="3"/>
+        <text x="150" y="115" class="node-sub" font-size="11" fill="#67e8f9">Total error</text>
+        <!-- sweet spot -->
+        <line x1="255" y1="40" x2="255" y2="250" stroke="#34d399" stroke-dasharray="4 5"/>
+        <circle cx="255" cy="92" r="5" fill="#34d399"/>
+        <text x="255" y="32" text-anchor="middle" class="node-sub" font-size="10.5" fill="#34d399">sweet spot</text>
+        <text x="95" y="245" class="node-sub" font-size="10" fill="#5c6885">underfit</text>
+        <text x="400" y="245" class="node-sub" font-size="10" fill="#5c6885">overfit</text>
+      </svg>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="card glow-blue"><div class="card-h"><h3>High bias = Underfitting</h3></div><p>Model too simple; poor on train <em>and</em> test. <strong>Fix:</strong> more features, more complexity, less regularization, train longer.</p></div>
+      <div class="card glow-purple"><div class="card-h"><h3>High variance = Overfitting</h3></div><p>Great on train, poor on test. Memorizes noise. <strong>Fix:</strong> more data, regularization, simpler model, early stopping, dropout.</p></div>
+    </div>
+  </div>
+
+  <table class="atlas mt-m"><thead><tr><th>Symptom</th><th>Diagnosis</th><th>Action</th></tr></thead><tbody>
+    <tr><td>Train error high, test error high (similar)</td><td><strong>High bias</strong></td><td>Increase capacity, add features, reduce regularization</td></tr>
+    <tr><td>Train error low, test error high (big gap)</td><td><strong>High variance</strong></td><td>Add data, regularize, simplify, augment, ensemble</td></tr>
+    <tr><td>Both low and close</td><td><strong>Good fit</strong> ✓</td><td>Ship — then monitor for drift</td></tr>
+  </tbody></table>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">19 / 30</span></div>
+</section>
+
+<!-- ============================================================= 20 · BEST PRACTICES -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Best Practices</div><div class="vol-tag">DO</div></div>
+  <div class="eyebrow">What great ML teams do</div>
+  <h2 class="title">Best Practices across the lifecycle</h2>
+  <p class="section-intro">The habits that separate a demo from a durable production system.</p>
+
+  <div class="grid g2" style="gap:14px">
+    <div class="card glow-blue"><div class="card-h"><span class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-blue"><path d="M12 2v20M2 12h20"/></svg></span><h3>Start simple, iterate</h3></div><p>Baseline → measure → improve. A deployed simple model beats a perfect model that never ships.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><span class="icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-cyan"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><h3>Version everything</h3></div><p>Code, data, features, models, configs. Reproducibility is non-negotiable for trust and audit.</p></div>
+    <div class="card glow-purple"><div class="card-h"><span class="icon p"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-purple"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg></span><h3>Automate the pipeline</h3></div><p>Manual steps don't scale and aren't reproducible. If you do it twice, automate it.</p></div>
+    <div class="card" style="background:linear-gradient(160deg,rgba(52,211,153,.10),transparent 70%),var(--bg-2)"><div class="card-h"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-green"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><h3>Monitor from day one</h3></div><p>Ship monitoring <em>with</em> the model, not after the first incident. Watch data, not just infra.</p></div>
+    <div class="card glow-blue"><div class="card-h"><span class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-blue"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><h3>Tie metrics to business</h3></div><p>Always trace the offline metric to a dollar, a risk, or a user outcome. Otherwise it doesn't matter.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><span class="icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-cyan"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9"/></svg></span><h3>Cross-functional ownership</h3></div><p>DS, ML eng, data eng, product &amp; SRE share one roadmap. Silos create training/serving skew.</p></div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>The golden rule</b>Optimize the <strong>system</strong>, not the model. A 1% accuracy gain that breaks reproducibility or doubles latency is a net loss.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">20 / 30</span></div>
+</section>
+
+<!-- ============================================================= 21 · ANTI-PATTERNS -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Anti-patterns</div><div class="vol-tag">AVOID</div></div>
+  <div class="eyebrow">How ML systems rot</div>
+  <h2 class="title">Anti-patterns</h2>
+  <p class="section-intro">Architectural smells that quietly accumulate "technical debt in ML systems" (Sculley et&nbsp;al., Google). Recognize them early.</p>
+
+  <div class="grid g2" style="gap:14px">
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>The Notebook-to-Prod leap</b>Shipping a Jupyter notebook straight to production. No tests, no packaging, no reproducibility — a time bomb.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Pipeline jungles</b>A tangle of glue scripts and manual steps no one fully understands. Every change risks the whole system.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Hidden feedback loops</b>The model influences the data it later trains on, creating self-reinforcing bias that's invisible until it's a crisis.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Undeclared consumers</b>Teams quietly depend on your model's output. You change it; their systems silently break.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Correction cascades</b>Patching one model's flaws with another, building a fragile tower of dependent models.</div></div>
+    <div class="callout bad"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#f87171"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="ct"><b>Set-and-forget</b>Deploying once and never revisiting. The world drifts; an unmonitored model decays into a liability.</div></div>
+  </div>
+
+  <div class="callout warn mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#fbbf24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div class="ct"><b>The meta-lesson</b>Most ML failure is <strong>not</strong> a bad algorithm — it's an unmanaged system. Architecture discipline, not model cleverness, is what scales.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">21 / 30</span></div>
+</section>
+
+<!-- ============================================================= 22 · COMMON MISTAKES -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Common Mistakes</div><div class="vol-tag">PITFALLS</div></div>
+  <div class="eyebrow">The errors everyone makes once</div>
+  <h2 class="title">Common mistakes &amp; how to avoid them</h2>
+  <p class="section-intro">A field guide to the bugs that inflate offline scores and collapse in production.</p>
+
+  <table class="atlas mt-s"><thead><tr><th>Mistake</th><th>Why it hurts</th><th>Fix</th></tr></thead><tbody>
+    <tr><td><strong>Data leakage</strong></td><td>Future/target info sneaks into features → fantasy scores</td><td>Strict point-in-time joins; fit transforms on train only</td></tr>
+    <tr><td><strong>Train/test contamination</strong></td><td>Tuning on test inflates results</td><td>Separate validation set; touch test once</td></tr>
+    <tr><td><strong>Wrong metric</strong></td><td>Accuracy on imbalanced data is meaningless</td><td>Use PR-AUC, recall@k, cost-weighted metrics</td></tr>
+    <tr><td><strong>Ignoring imbalance</strong></td><td>Model predicts majority class</td><td>Resampling, class weights, threshold tuning</td></tr>
+    <tr><td><strong>Training/serving skew</strong></td><td>Features differ online vs offline</td><td>Single feature definition / feature store</td></tr>
+    <tr><td><strong>No baseline</strong></td><td>Can't tell if ML even helps</td><td>Always compare against a heuristic</td></tr>
+    <tr><td><strong>Overfitting to a benchmark</strong></td><td>Great on test, bad in the wild</td><td>Validate online via A/B / shadow</td></tr>
+    <tr><td><strong>Forgetting the cost of errors</strong></td><td>FP and FN rarely cost the same</td><td>Optimize a cost-weighted objective</td></tr>
+  </tbody></table>
+
+  <div class="callout tip mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>If a result looks too good to be true</b>It almost always is — suspect leakage first. A 0.99 AUC on a hard problem is a bug report, not a celebration.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">22 / 30</span></div>
+</section>
+
+<!-- ============================================================= 23 · GOVERNANCE & SECURITY -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Cross-cutting</div><div class="vol-tag">TRUST</div></div>
+  <div class="eyebrow">The layer under every phase</div>
+  <h2 class="title">Governance, Security &amp; Responsible AI</h2>
+  <p class="section-intro"><strong>Why it exists:</strong> a model that is accurate but unfair, unexplainable, non-compliant or insecure is an enterprise risk, not an asset. Trust is an architectural requirement.</p>
+
+  <div class="grid g3">
+    <div class="card glow-blue"><div class="card-h"><h3>Governance</h3></div><ul class="blist"><li>Model registry &amp; cards</li><li>Lineage &amp; audit trails</li><li>Approval &amp; release gates</li><li>EU AI Act / GDPR readiness</li></ul></div>
+    <div class="card glow-cyan"><div class="card-h"><h3>Security</h3></div><ul class="blist"><li>PII protection &amp; access control</li><li>Adversarial &amp; evasion attacks</li><li>Data &amp; model poisoning</li><li>Model/Data exfiltration</li></ul></div>
+    <div class="card glow-purple"><div class="card-h"><h3>Responsible AI</h3></div><ul class="blist p"><li>Fairness across groups</li><li>Explainability (SHAP, LIME)</li><li>Human oversight</li><li>Transparency &amp; consent</li></ul></div>
+  </div>
+
+  <div class="grid g2 mt-m">
+    <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>Best practice</b>Ship a <strong>Model Card</strong> with every release — intended use, training data, metrics by segment, limitations, ethical considerations. It's documentation <em>and</em> a compliance artifact.</div></div>
+    <div class="callout warn"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#fbbf24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div class="ct"><b>Regulatory reality</b>The EU AI Act classifies high-risk systems (credit, hiring, biometrics) with hard obligations: documentation, human oversight, robustness. Design for it now &mdash; retrofitting compliance is brutal.</div></div>
+  </div>
+
+  <p class="small muted mt-s">→ Deep dives: <strong>Vol. 43 AI Security</strong>, <strong>Vol. 44 AI Governance</strong>, <strong>Vol. 45 AI Act</strong>.</p>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">23 / 30</span></div>
+</section>
+
+<!-- ============================================================= 24 · ENTERPRISE EXAMPLES -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Enterprise Examples</div><div class="vol-tag">REAL WORLD</div></div>
+  <div class="eyebrow">The lifecycle in production</div>
+  <h2 class="title">How the giants run ML</h2>
+  <p class="section-intro">Different domains, same architecture. Notice the recurring building blocks — feature store, registry, monitoring, retraining.</p>
+
+  <div class="grid g2" style="gap:14px">
+    <div class="card glow-blue"><div class="card-h"><span class="pill b">Netflix</span></div><p><strong>Recommendations &amp; personalization.</strong> Massive feature pipelines, offline + online serving, relentless A/B testing as the validation gate. Optimizes the business KPI (engagement/retention), not just offline accuracy.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><span class="pill c">Uber — Michelangelo</span></div><p><strong>End-to-end ML platform.</strong> Pioneered the modern <strong>feature store</strong> for ETA &amp; pricing, unifying offline training and online serving to eliminate training/serving skew at scale.</p></div>
+    <div class="card glow-purple"><div class="card-h"><span class="pill p">Airbnb — Bighead</span></div><p><strong>Search ranking &amp; pricing.</strong> Standardized the lifecycle into one platform so data scientists ship reproducibly &mdash; turning bespoke notebooks into governed pipelines.</p></div>
+    <div class="card" style="background:linear-gradient(160deg,rgba(52,211,153,.10),transparent 70%),var(--bg-2)"><div class="card-h"><span class="pill g">Spotify</span></div><p><strong>Discover Weekly &amp; audio ML.</strong> Combines collaborative filtering, NLP and audio models in continuously retrained pipelines feeding hundreds of millions of users.</p></div>
+  </div>
+
+  <div class="callout tip mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>The pattern</b>Every mature org converges on the same shape: a <strong>shared ML platform</strong> (feature store + registry + pipelines + monitoring) so teams ship models, not infrastructure. You're learning that shape.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">24 / 30</span></div>
+</section>
+
+<!-- ============================================================= 25 · OPEN SOURCE ECOSYSTEM -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Ecosystem</div><div class="vol-tag">OPEN SOURCE</div></div>
+  <div class="eyebrow">The open-source ML stack</div>
+  <h2 class="title">Open-source ecosystem</h2>
+  <p class="section-intro">A reference toolchain mapped to the lifecycle. You rarely need all of it — but you should know what each layer is for.</p>
+
+  <div class="grid g2" style="gap:14px">
+    <div class="card"><div class="card-h"><span class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-blue"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></span><h3>Data &amp; Features</h3></div><div class="tag-row"><span class="pill">Spark</span><span class="pill">Kafka</span><span class="pill">dbt</span><span class="pill">Delta / Iceberg</span><span class="pill">DVC</span><span class="pill">Feast</span><span class="pill">Great Expectations</span></div></div>
+    <div class="card"><div class="card-h"><span class="icon c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-cyan"><path d="M12 3v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Training &amp; Tracking</h3></div><div class="tag-row"><span class="pill">scikit-learn</span><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">XGBoost</span><span class="pill">LightGBM</span><span class="pill">MLflow</span><span class="pill">Optuna</span><span class="pill">Ray</span></div></div>
+    <div class="card"><div class="card-h"><span class="icon p"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-purple"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span><h3>Orchestration &amp; Serving</h3></div><div class="tag-row"><span class="pill">Airflow</span><span class="pill">Dagster</span><span class="pill">Kubeflow</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">KServe</span><span class="pill">BentoML</span><span class="pill">Triton</span></div></div>
+    <div class="card"><div class="card-h"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" class="s-green"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><h3>Monitoring &amp; Ops</h3></div><div class="tag-row"><span class="pill">Evidently</span><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">whylogs</span><span class="pill">Seldon</span><span class="pill">SHAP</span></div></div>
+  </div>
+
+  <div class="callout tip mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>Don't build a Frankenstack</b>Each tool adds operational cost. Start with the smallest stack that ships value &mdash; often just <code>sklearn + MLflow + Docker</code> &mdash; and add layers only when a real pain demands them.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">25 / 30</span></div>
+</section>
+
+<!-- ============================================================= 26 · CLOUD ECOSYSTEM -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Ecosystem</div><div class="vol-tag">CLOUD</div></div>
+  <div class="eyebrow">The same lifecycle, three clouds</div>
+  <h2 class="title">Cloud ecosystem</h2>
+  <p class="section-intro">Every hyperscaler offers the same building blocks under different names. Learn the lifecycle once; the service map follows.</p>
+
+  <table class="atlas mt-s"><thead><tr><th>Lifecycle phase</th><th>Azure</th><th>AWS</th><th>Google Cloud</th></tr></thead><tbody>
+    <tr><td><strong>Data &amp; warehouse</strong></td><td>Fabric · Synapse · ADLS</td><td>S3 · Glue · Redshift</td><td>BigQuery · Dataflow · GCS</td></tr>
+    <tr><td><strong>Feature store</strong></td><td>Azure ML Feature Store</td><td>SageMaker Feature Store</td><td>Vertex AI Feature Store</td></tr>
+    <tr><td><strong>Training &amp; tracking</strong></td><td>Azure ML</td><td>SageMaker Training</td><td>Vertex AI Training</td></tr>
+    <tr><td><strong>Registry</strong></td><td>Azure ML Registry</td><td>SageMaker Model Registry</td><td>Vertex Model Registry</td></tr>
+    <tr><td><strong>Serving</strong></td><td>Azure ML Endpoints</td><td>SageMaker Endpoints</td><td>Vertex AI Endpoints</td></tr>
+    <tr><td><strong>Pipelines / CI-CD</strong></td><td>Azure ML Pipelines · DevOps</td><td>SageMaker Pipelines</td><td>Vertex AI Pipelines</td></tr>
+    <tr><td><strong>Monitoring</strong></td><td>Azure ML Monitoring</td><td>SageMaker Model Monitor</td><td>Vertex Model Monitoring</td></tr>
+  </tbody></table>
+
+  <div class="grid g3 mt-m">
+    <div class="card glow-blue"><div class="card-h"><h3>Managed vs OSS</h3></div><p>Clouds trade control for velocity. Great for speed &amp; integration; watch for lock-in &amp; cost.</p></div>
+    <div class="card glow-cyan"><div class="card-h"><h3>Portability</h3></div><p>Standardize on open formats &mdash; <code>ONNX</code>, <code>MLflow</code>, containers &mdash; to keep an exit door open.</p></div>
+    <div class="card glow-purple"><div class="card-h"><h3>FinOps</h3></div><p>GPU training &amp; always-on endpoints dominate cost. Tag, budget, and scale-to-zero where you can.</p></div>
+  </div>
+  <p class="small muted mt-s">→ Deep dives: <strong>Vol. 47 Azure AI</strong>, <strong>Vol. 48 Vertex AI</strong>, <strong>Vol. 49 AWS AI</strong>.</p>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">26 / 30</span></div>
+</section>
+
+<!-- ============================================================= 27 · INTERVIEW QUESTIONS -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Interview Prep</div><div class="vol-tag">PRACTICE</div></div>
+  <div class="eyebrow">What strong candidates can answer</div>
+  <h2 class="title">Interview Questions</h2>
+  <p class="section-intro">From fundamentals to system design — the questions that reveal whether you think in models or in systems.</p>
+
+  <div class="grid g2" style="gap:14px">
+    <div class="card glow-blue"><div class="card-h"><h3>Fundamentals</h3></div><ul class="blist">
+      <li>Explain the bias-variance trade-off and how you'd diagnose each.</li>
+      <li>Why is accuracy a poor metric for imbalanced data? What's better?</li>
+      <li>What is data leakage and how do you prevent it?</li>
+      <li>Precision vs recall — when do you favor each?</li>
+      <li>How does regularization combat overfitting?</li>
+    </ul></div>
+    <div class="card glow-purple"><div class="card-h"><h3>Systems &amp; MLOps</h3></div><ul class="blist p">
+      <li>Design an end-to-end fraud detection system.</li>
+      <li>What is training/serving skew and how do you eliminate it?</li>
+      <li>How do you detect and respond to model drift in production?</li>
+      <li>Walk me through a safe model rollout (shadow → canary → prod).</li>
+      <li>When would you choose batch over online serving?</li>
+    </ul></div>
+  </div>
+
+  <div class="callout good mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>How to stand out</b>Always answer system-design questions with the <strong>lifecycle</strong>: business framing → data → features → training → evaluation → deployment → monitoring → retraining. Interviewers want to see you think past the model.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">27 / 30</span></div>
+</section>
+
+<!-- ============================================================= 28 · LEARNING ROADMAP -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Roadmap</div><div class="vol-tag">LEARN</div></div>
+  <div class="eyebrow">From foundations to architect</div>
+  <h2 class="title">Learning Roadmap</h2>
+  <p class="section-intro">A pragmatic path through this Atlas. Build depth in order; each stage assumes the last.</p>
+
+  <div class="steps mt-s">
+    <div class="step"><div class="badge">1</div><div class="s-body"><h4>Foundations · Vol. 1–7</h4><p>Lifecycle, ML types, feature engineering, feature store, training, evaluation, hyperparameter optimization. <em>You are here.</em></p></div></div>
+    <div class="step"><div class="badge">2</div><div class="s-body"><h4>Engineering &amp; MLOps · Vol. 8–17</h4><p>Git, CI/CD, DVC, MLflow, Docker, Kubernetes, monitoring, data &amp; concept drift. Turn models into systems.</p></div></div>
+    <div class="step"><div class="badge p">3</div><div class="s-body"><h4>Deep Learning &amp; Vision · Vol. 18–23</h4><p>DL, CNNs, computer vision, segmentation, detection, OCR. Unstructured data mastery.</p></div></div>
+    <div class="step"><div class="badge p">4</div><div class="s-body"><h4>Language &amp; Generative AI · Vol. 24–34</h4><p>NLP, embeddings, transformers, LLMs, RAG, vector DBs, agents, LLMOps. The modern frontier.</p></div></div>
+    <div class="step"><div class="badge">5</div><div class="s-body"><h4>Specializations &amp; Enterprise · Vol. 35–50</h4><p>Speech, recsys, time series, RL, MCP, security, governance, the AI Act, and the three clouds.</p></div></div>
+  </div>
+
+  <div class="callout tip mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>Learn by shipping</b>After each volume, build one small end-to-end project. Reading gives you vocabulary; shipping gives you judgment.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">28 / 30</span></div>
+</section>
+
+<!-- ============================================================= 29 · SUMMARY + REFERENCES -->
+<section class="page grid-bg">
+  <div class="page-head"><div class="kicker"><span class="dot"></span> Summary &amp; References</div><div class="vol-tag">RECAP</div></div>
+  <div class="eyebrow">What to remember</div>
+  <h2 class="title">Summary</h2>
+
+  <div class="grid g2 mt-s">
+    <div class="col" style="gap:12px">
+      <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>1 · ML is a system</b>The model is ~10%. Data, features, serving, monitoring and governance are the rest.</div></div>
+      <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>2 · It's a closed loop</b>8 phases from business problem to continuous learning — monitoring feeds retraining.</div></div>
+      <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>3 · Reproducibility is the foundation</b>Version code, data, features and models, or you can't trust anything.</div></div>
+      <div class="callout good"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#34d399"><path d="M20 6L9 17l-5-5"/></svg><div class="ct"><b>4 · Tie everything to the business</b>The offline metric must trace to a real outcome, or it doesn't matter.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>References &amp; further reading</h3></div>
+      <ul class="blist" style="gap:9px">
+        <li><strong>Sculley et al.</strong> — "Hidden Technical Debt in ML Systems", NeurIPS 2015.</li>
+        <li><strong>Huyen, C.</strong> — <em>Designing Machine Learning Systems</em> (O'Reilly).</li>
+        <li><strong>Géron, A.</strong> — <em>Hands-On Machine Learning</em> (O'Reilly).</li>
+        <li><strong>Google</strong> — MLOps: Continuous delivery &amp; automation pipelines (Cloud Architecture).</li>
+        <li><strong>Microsoft</strong> — Azure Machine Learning &amp; MLOps reference architectures.</li>
+        <li><strong>Google</strong> — Rules of Machine Learning (Zinkevich).</li>
+        <li><strong>EU</strong> — Artificial Intelligence Act, official text.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip mt-m"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="#67e8f9"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><div class="ct"><b>Next in the Atlas</b><strong>Volume 02 — Machine Learning Types.</strong> We zoom into supervised, unsupervised, self-supervised and reinforcement learning, with the algorithms and architectures behind each.</div></div>
+
+  <div class="page-foot"><div class="brand"><span class="mark">A</span> AI Architecture Atlas · Jean Direl</div><a href="https://www.jeandirel.ai">www.jeandirel.ai</a><span class="pg">29 / 30</span></div>
+</section>
+
+<!-- ============================================================= 30 · BACK COVER / CTA -->
+<section class="page cover" style="justify-content:center">
+  <svg class="rings" viewBox="0 0 520 520" fill="none" style="left:-140px;right:auto;top:auto;bottom:60px">
+    <circle cx="260" cy="260" r="120" stroke="url(#cg2)" stroke-width="1.2" opacity=".6"/>
+    <circle cx="260" cy="260" r="190" stroke="url(#cg2)" stroke-width="1" opacity=".35"/>
+    <defs><linearGradient id="cg2" x1="0" y1="0" x2="520" y2="520"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+  </svg>
+
+  <div class="series" style="justify-content:flex-start"><span class="mark">A</span> AI Architecture Atlas</div>
+  <h1 style="font-size:58px;margin-top:40px">Thank you for<br><span class="hl">reading.</span></h1>
+  <p class="csub" style="font-size:21px">If this was valuable, <strong style="color:var(--text-0)">save it, share it</strong>, and follow the series. 49 volumes to go.</p>
+
+  <div class="grid g3" style="margin-top:46px;z-index:2;width:100%">
+    <div class="card glow-cyan center"><h3 style="font-size:17px">Save</h3><p>Keep it as your ML reference.</p></div>
+    <div class="card glow-blue center"><h3 style="font-size:17px">Share</h3><p>Send it to your team.</p></div>
+    <div class="card glow-purple center"><h3 style="font-size:17px">Follow</h3><p>Volume 02 is next.</p></div>
+  </div>
+
+  <div class="author">
+    <div class="av">JD</div>
+    <div>
+      <div class="n">Jean Direl</div>
+      <div class="r">AI &amp; Data Science Engineer · <a href="https://www.jeandirel.ai">www.jeandirel.ai</a></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad);bottom:var(--pad);z-index:2;text-align:right">
+    <div class="vol-tag" style="display:inline-block">VOLUME 01 · MACHINE LEARNING FOUNDATIONS</div>
+    <div class="small muted mt-s">© 2026 Jean Direl · AI Architecture Atlas</div>
+  </div>
+</section>
+
+</body>
+</html>
